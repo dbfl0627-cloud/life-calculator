@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-labelledby="t"><title id="t">DSR 40% 게이지를 신용대출이 차지해 주담대 몫이 줄어드는 모습</title>
+<rect width="420" height="300" rx="24" fill="#eef5fc"/><rect x="30" y="250" width="360" height="10" rx="5" fill="#d4e5f4"/>
+<path d="M90 210 A120 120 0 0 1 330 210" fill="none" stroke="#d4e5f4" stroke-width="34"/>
+<path d="M90 210 A120 120 0 0 1 177 95" fill="none" stroke="#e05a4f" stroke-width="34"/>
+<path d="M177 95 A120 120 0 0 1 330 210" fill="none" stroke="#216baa" stroke-width="34"/>
+<text x="210" y="188" text-anchor="middle" font-size="34" font-weight="900" fill="#0b2545" font-family="system-ui, -apple-system, sans-serif">DSR 40%</text>
+<rect x="44" y="30" width="110" height="34" rx="17" fill="#e05a4f"/><text x="99" y="53" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="system-ui, -apple-system, sans-serif">신용대출</text>
+<rect x="266" y="30" width="110" height="34" rx="17" fill="#216baa"/><text x="321" y="53" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="system-ui, -apple-system, sans-serif">주담대</text>
+<text x="210" y="236" text-anchor="middle" font-size="14" font-weight="800" fill="#65768b" font-family="system-ui, -apple-system, sans-serif">연봉 7천만원 기준</text>
+</svg>

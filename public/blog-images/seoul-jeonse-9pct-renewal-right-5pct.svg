@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-labelledby="t"><title id="t">서울 전셋값 상승률 9.43%와 계약갱신청구권 5% 상한을 비교한 막대와 방패</title>
+<rect width="420" height="300" rx="24" fill="#eef5fc"/><rect x="30" y="250" width="360" height="10" rx="5" fill="#d4e5f4"/>
+<rect x="70" y="80" width="100" height="166" rx="12" fill="#e05a4f"/>
+<text x="120" y="68" text-anchor="middle" font-size="28" font-weight="900" fill="#e05a4f" font-family="system-ui, -apple-system, sans-serif">9.43%</text>
+<text x="120" y="230" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="system-ui, -apple-system, sans-serif">시세</text>
+<rect x="250" y="158" width="100" height="88" rx="12" fill="#216baa"/>
+<text x="300" y="230" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="system-ui, -apple-system, sans-serif">갱신</text>
+<path d="M300 40 L346 56 V96 C346 122 326 138 300 148 C274 138 254 122 254 96 V56 Z" fill="#0b2545"/>
+<text x="300" y="108" text-anchor="middle" font-size="28" font-weight="900" fill="#f2c14e" font-family="system-ui, -apple-system, sans-serif">5%</text>
+</svg>
