@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-labelledby="t"><title id="t">같은 8억원 아파트에서 비규제지역 LTV 70%와 규제지역 LTV 40%를 두 개의 반원 게이지로 비교한 일러스트</title>
+<rect width="420" height="300" rx="24" fill="#eef5fc"/>
+<text x="210" y="50" text-anchor="middle" font-size="24" font-weight="900" fill="#0b2545" font-family="system-ui, -apple-system, sans-serif">8억 아파트</text>
+<path d="M30 200 A80 80 0 0 1 190 200" fill="none" stroke="#bcd6ee" stroke-width="26"/>
+<path d="M30 200 A80 80 0 0 1 156.7 135.3" fill="none" stroke="#216baa" stroke-width="26"/>
+<text x="110" y="196" text-anchor="middle" font-size="34" font-weight="900" fill="#216baa" font-family="system-ui, -apple-system, sans-serif">70%</text>
+<text x="110" y="256" text-anchor="middle" font-size="20" font-weight="800" fill="#0b2545" font-family="system-ui, -apple-system, sans-serif">비규제</text>
+<path d="M230 200 A80 80 0 0 1 390 200" fill="none" stroke="#bcd6ee" stroke-width="26"/>
+<path d="M230 200 A80 80 0 0 1 285.3 123.9" fill="none" stroke="#e05a4f" stroke-width="26"/>
+<text x="310" y="196" text-anchor="middle" font-size="34" font-weight="900" fill="#e05a4f" font-family="system-ui, -apple-system, sans-serif">40%</text>
+<text x="310" y="256" text-anchor="middle" font-size="20" font-weight="800" fill="#0b2545" font-family="system-ui, -apple-system, sans-serif">규제</text>
+</svg>

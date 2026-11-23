@@ -3,6 +3,7 @@ export type GuideImage = 'steps' | 'salary' | 'stress' | 'ratio' | 'repay' | 'te
 export type GuideMeta = { slug: string; title: string; description: string; date: string; updated?: string; tag: string; tools: string[]; image: GuideImage };
 
 export const GUIDE_META: GuideMeta[] = [
+  { slug: 'fixed-vs-variable-rate', image: 'rate', tag: '금리', title: '고정·변동·혼합·주기형 주담대, 금리 유형 고르는 법', description: '주택담보대출의 변동형, 혼합형, 주기형, 순수 고정형이 어떻게 다른지, 금리가 오를 때 10년간 이자가 얼마나 달라지는지와 스트레스 DSR 한도 차이까지 예시로 정리했습니다.', date: '2026-11-22', tools: ['/', '/dsr/'] },
   { slug: 'refinance-prepayment-fee', image: 'switch', tag: '금리', title: '대출 갈아타기 손익 계산법: 중도상환수수료와 이자 절감 비교', description: '주택담보대출을 더 낮은 금리로 갈아탈 때 중도상환수수료, 부대비용, 남은 기간에 따라 실제로 얼마가 남는지 계산하고 손익분기 시점을 확인하는 방법을 정리했습니다.', date: '2026-11-17', tools: ['/', '/dsr/'] },
   { slug: 'home-buying-plan', image: 'steps', tag: '내 집 마련', title: '내 집 마련 자금 계획 5단계: 대출한도부터 부대비용까지', description: 'LTV와 DSR로 대출한도를 확인하고, 필요 자금과 취득세·중개보수 같은 부대비용까지 순서대로 계산하는 내 집 마련 자금 계획법을 정리했습니다.', date: '2026-10-25', tools: ['/find-home/', '/ltv/', '/dsr/'] },
   { slug: 'salary-loan-limit', image: 'salary', tag: '대출한도', title: '연봉별 주택담보대출 한도 정리 (DSR 40% 기준)', description: '연봉 3천만원부터 1억원까지 DSR 40% 기준 주택담보대출 한도를 금리·기간별로 계산하고, 스트레스 DSR 적용 시 한도가 얼마나 줄어드는지 비교합니다.', date: '2026-10-25', tools: ['/dsr/', '/find-home/'] },

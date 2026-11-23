@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-labelledby="t"><title id="t">11월 넷째 주 청약 6,295가구가 전주의 3.7배라는 것을 달력과 높이가 다른 두 막대로 표현한 일러스트</title>
+<rect width="420" height="300" rx="24" fill="#eef5fc"/>
+<rect x="36" y="56" width="190" height="190" rx="18" fill="#fff" stroke="#bcd6ee" stroke-width="4"/>
+<rect x="36" y="56" width="190" height="46" rx="18" fill="#0d4177"/>
+<rect x="36" y="84" width="190" height="18" fill="#0d4177"/>
+<rect x="76" y="40" width="12" height="32" rx="6" fill="#0b2545"/>
+<rect x="174" y="40" width="12" height="32" rx="6" fill="#0b2545"/>
+<text x="131" y="88" text-anchor="middle" font-size="18" font-weight="800" fill="#fff" font-family="system-ui, -apple-system, sans-serif">11월 넷째 주</text>
+<text x="131" y="172" text-anchor="middle" font-size="40" font-weight="900" fill="#0b2545" font-family="system-ui, -apple-system, sans-serif">6,295</text>
+<text x="131" y="210" text-anchor="middle" font-size="18" font-weight="800" fill="#216baa" font-family="system-ui, -apple-system, sans-serif">가구</text>
+<rect x="262" y="214" width="40" height="40" rx="8" fill="#bcd6ee"/>
+<rect x="318" y="104" width="40" height="150" rx="8" fill="#f2c14e"/>
+<text x="338" y="88" text-anchor="middle" font-size="26" font-weight="900" fill="#0b2545" font-family="system-ui, -apple-system, sans-serif">3.7배</text>
+<rect x="250" y="254" width="120" height="6" rx="3" fill="#0d4177"/>
+</svg>
