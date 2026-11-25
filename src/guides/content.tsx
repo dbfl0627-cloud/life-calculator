@@ -34,6 +34,48 @@ function T({ caption, head, rows }: { caption: string; head: string[]; rows: (st
 const Tip = ({ children }: { children: ReactNode }) => <p className="guide-tip">{children}</p>;
 
 export const GUIDE_CONTENT: Record<string, () => ReactNode> = {
+  'jeonse-vs-buy-monthly-cost': () => {
+    const cash = 30000, deposit = 50000, price = 70000, years = 5;
+    const jeonseRate = 4.63, saveRate = 3.62, loanRate = 4.98;
+    // 전세: 보증금 5억 = 내 돈 3억 + 전세대출 2억(이자만)
+    const jLoan = deposit - cash, jInterest = jLoan * jeonseRate / 100, jOpp = cash * saveRate / 100, jTotal = jInterest + jOpp;
+    // 매수: 7억, 내 돈 3억 + 주담대 4억(30년 원리금균등), 취득세·중개보수는 별도 현금
+    const tax = price * acquisitionTaxRate(price, false) / 100, fee = brokerFee(price), oneOff = tax + fee;
+    const bLoan = price - cash;
+    const firstYearInterest = calculateLoan(bLoan * 10000, loanRate, 30, 0, 'equal-payment').slice(0, 12).reduce((s, r) => s + r.interest, 0) / 10000;
+    const bOpp = (cash + oneOff) * saveRate / 100, bOneOffYear = oneOff / years, bTotal = firstYearInterest + bOpp + bOneOffYear;
+    const gap = bTotal - jTotal, breakEven = gap / price * 100;
+    return <>
+      <p>전세 재계약이나 매수를 고민할 때 "월세가 아까우니 사는 게 낫다", "전세가 이자 부담이 적다"는 말을 자주 듣습니다. 하지만 전세도 공짜가 아닙니다. 보증금으로 묶인 내 돈은 은행에 두면 이자를 받을 수 있었던 돈이기 때문입니다. 이 글에서는 전세와 매수를 <strong>1년 동안 실제로 드는 비용</strong>으로 바꿔 비교하는 방법을 정리했습니다.</p>
+      <h2>1단계: 전세의 1년 비용</h2>
+      <p>전세의 비용은 두 가지입니다. 전세대출 이자, 그리고 보증금으로 넣은 내 돈의 기회비용(예금에 뒀다면 받았을 이자)입니다. 내 돈 {kr(cash)}에 전세대출 {kr(jLoan)}을 더해 보증금 {kr(deposit)} 전셋집에 산다고 가정하겠습니다. 전세대출 금리는 연 {jeonseRate}%, 예금 금리는 연 {saveRate}%로 두었습니다(2026년 10월 은행 신규취급액 평균 수준).</p>
+      <T caption={`보증금 ${kr(deposit)} 전세의 1년 비용`} head={['항목', '계산', '1년 비용']} rows={[
+        ['전세대출 이자', `${kr(jLoan)} × ${jeonseRate}%`, kr(jInterest)],
+        ['내 돈의 기회비용', `${kr(cash)} × ${saveRate}%`, kr(jOpp)],
+        ['합계', '', `${kr(jTotal)} (월 약 ${won(jTotal / 12)})`],
+      ]}/>
+      <h2>2단계: 매수의 1년 비용</h2>
+      <p>같은 동네에서 {kr(price)} 아파트를 내 돈 {kr(cash)}과 주담대 {kr(bLoan)}(연 {loanRate}%, 30년 원리금균등)으로 산다고 해 보겠습니다. 매수할 때는 취득세 약 {kr(tax)}(1주택, 85㎡ 이하, 감면 전)과 중개보수 약 {kr(fee)}이 따로 들어 현금이 {kr(oneOff)} 더 필요합니다. 원리금 중 원금은 내 집 지분으로 쌓이니 비용이 아니고, <strong>이자</strong>만 비용으로 봅니다. 취득세 같은 한 번 드는 비용은 {years}년 산다고 보고 나눠 넣었습니다.</p>
+      <T caption={`${kr(price)} 매수의 첫 1년 비용`} head={['항목', '계산', '1년 비용']} rows={[
+        ['주담대 이자 (첫 1년)', `${kr(bLoan)}, 연 ${loanRate}%`, kr(firstYearInterest)],
+        ['내 돈의 기회비용', `${kr(cash + oneOff)} × ${saveRate}%`, kr(bOpp)],
+        ['취득세·중개보수', `${kr(oneOff)} ÷ ${years}년`, kr(bOneOffYear)],
+        ['합계', '', `${kr(bTotal)} (월 약 ${won(bTotal / 12)})`],
+      ]}/>
+      <p>여기에 재산세 등 보유세와 수리비가 더 듭니다. 금액은 공시가격과 지역에 따라 달라 표에는 넣지 않았으니, 실제 비교 때는 꼭 더해 주세요.</p>
+      <h2>3단계: 집값이 얼마나 올라야 비긴가</h2>
+      <p>이 가정에서 매수는 전세보다 1년에 약 {kr(gap)} 더 듭니다(보유세 제외). 집값이 1년에 이만큼, 즉 <strong>약 {breakEven.toFixed(1)}%</strong> 이상 오르면 매수 쪽이 유리하고, 그보다 덜 오르거나 내리면 전세가 유리합니다. 반대로 전셋값이 크게 올라 재계약 때 보증금을 더 올려 줘야 한다면, 그 추가 대출 이자도 전세 비용에 더해야 합니다.</p>
+      <h2>숫자 말고도 따져 볼 것</h2>
+      <ul>
+        <li>전세는 보증금을 돌려받지 못할 위험이 있습니다. 전세보증보험 가입 가능 여부와 비용도 비용에 넣으세요.</li>
+        <li>매수는 대출 한도가 먼저입니다. LTV와 DSR로 원하는 만큼 빌릴 수 있는지부터 확인해야 합니다.</li>
+        <li>2년마다 이사·재계약 비용과 번거로움, 아이 학교처럼 오래 머물러야 하는 이유도 판단에 영향을 줍니다.</li>
+        <li>금리가 오르면 전세대출 이자와 주담대 이자가 함께 늘지만, 기회비용(예금 이자)도 같이 늘어 차이는 생각보다 덜 벌어질 수 있습니다.</li>
+      </ul>
+      <Tip>내 조건으로 매수 한도와 필요 현금은 <a href="/find-home/">내 집 찾기</a>에서, 대출 이자는 <a href="/">주담대 계산기</a>에서 바로 계산할 수 있습니다. 위 표의 금리와 금액만 내 숫자로 바꿔 넣으면 손익분기 집값 상승률을 구할 수 있습니다.</Tip>
+    </>;
+  },
+
   'fixed-vs-variable-rate': () => {
     const B = 30000, years = 30, v = 4.43, f10 = 4.69;
     /** 10년(120개월) 동안 낸 이자(만원). 금리가 바뀌면 남은 잔액·기간으로 월 상환액을 다시 계산 */

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-labelledby="t"><title id="t">집값 5% 하락을 뜻하는 아래 화살표 집과 금리 0.5%p 상승을 뜻하는 위 화살표 동전을 나란히 둔 일러스트</title>
+<rect width="420" height="300" rx="24" fill="#eef5fc"/>
+<path d="M50 140 L120 82 L190 140 V230 H50 Z" fill="#216baa"/>
+<rect x="100" y="180" width="40" height="50" rx="4" fill="#d4e5f4"/>
+<path d="M30 140 L120 64 L210 140" fill="none" stroke="#0b2545" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="120" y="272" text-anchor="middle" font-size="30" font-weight="900" fill="#216baa" font-family="system-ui, -apple-system, sans-serif">집값 -5%</text>
+<circle cx="310" cy="160" r="66" fill="#f2c14e"/>
+<circle cx="310" cy="160" r="52" fill="none" stroke="#fff" stroke-width="5"/>
+<text x="310" y="174" text-anchor="middle" font-size="38" font-weight="900" fill="#0b2545" font-family="system-ui, -apple-system, sans-serif">%</text>
+<path d="M370 96 L370 40 M352 58 L370 38 L388 58" stroke="#e05a4f" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="310" y="272" text-anchor="middle" font-size="30" font-weight="900" fill="#e05a4f" font-family="system-ui, -apple-system, sans-serif">금리 +0.5%p</text>
+</svg>
