@@ -34,6 +34,32 @@ function T({ caption, head, rows }: { caption: string; head: string[]; rows: (st
 const Tip = ({ children }: { children: ReactNode }) => <p className="guide-tip">{children}</p>;
 
 export const GUIDE_CONTENT: Record<string, () => ReactNode> = {
+  'loan-size-by-income': () => {
+    const rate = 4.98, years = 30, incomes = [5000, 7000, 10000], ratios = [25, 30, 40];
+    const loanAt = (income: number, ratio: number, r = rate) => principalFrom(income * ratio / 100 / 12, r, years);
+    const rows = incomes.map(inc => [kr(inc), ...ratios.map(ra => approxKr(loanAt(inc, ra))), approxKr(loanAt(inc, 40, rate + 3))]);
+    const base = loanAt(7000, 30), pay = payment(base, rate, years), payUp = payment(base, rate + 1, years);
+    return <>
+      <p>대출 상담을 받으면 "연봉으로 최대 얼마까지 됩니다"라는 답을 듣습니다. 이 숫자는 DSR 40%, 즉 1년 원리금이 연소득의 40%까지라는 규제에서 나온 <strong>최대치</strong>입니다. 은행이 빌려줄 수 있는 금액과 내 생활이 감당할 수 있는 금액은 다를 수 있습니다. 이 글에서는 상환 비율을 낮춰 잡았을 때 대출 규모가 어떻게 달라지는지 계산해 보겠습니다.</p>
+      <h2>상환 비율별 대출 규모</h2>
+      <p>연 {rate}%(2026년 10월 은행 신규 주담대 평균 수준), {years}년 원리금균등, 다른 빚이 없다고 가정했습니다. 상환 비율은 1년 원리금이 연소득(세전)에서 차지하는 비율입니다. 마지막 열은 수도권 변동형 기준 스트레스 금리 3.0%p를 더한 실제 DSR 한도입니다.</p>
+      <T caption={`연소득별 대출 규모 (연 ${rate}%, ${years}년)`} head={['연소득', '상환 25%', '상환 30%', '상환 40%', 'DSR 한도 (스트레스 포함)']} rows={rows}/>
+      <p>스트레스 금리 때문에 실제 한도는 상환 비율 30% 수준과 비슷하거나 그보다 적게 나옵니다. 규제가 이미 어느 정도 여유를 두고 있다는 뜻이기도 합니다. 반대로 스트레스 금리가 덜 붙는 지방이나 고정형 상품에서는 한도가 40%에 가깝게 커질 수 있어, 스스로 기준을 정해 두는 것이 더 중요해집니다.</p>
+      <h2>세후 소득으로 다시 보기</h2>
+      <p>상환 비율은 세전 연봉으로 계산하지만, 실제로 쓰는 돈은 세금과 4대 보험을 뺀 실수령액입니다. 세전 상환 비율 30%라도 실수령액 기준으로는 35~40%에 가까워질 수 있습니다. 매달 고정으로 나가는 관리비, 보험료, 자녀 교육비를 빼고도 저축할 여력이 남는지 가계부로 확인해 보세요.</p>
+      <h2>금리가 1%p 오르면 버틸 수 있을까</h2>
+      <p>연소득 7천만원인 사람이 상환 비율 30%에 맞춰 {approxKr(base)}을 빌렸다고 해 보겠습니다. 월 상환액은 {won(pay)}입니다. 변동금리가 1%p 오르면 {won(payUp)}으로 매달 {won(payUp - pay)} 늘어납니다. 처음부터 40%에 맞춰 빌렸다면 이 증가분이 바로 생활비를 압박합니다. 변동금리를 쓴다면 <strong>금리가 1%p 올라도 상환 비율이 40%를 넘지 않는 수준</strong>을 기준으로 삼는 것이 안전합니다.</p>
+      <h2>내 기준을 정하는 순서</h2>
+      <ul>
+        <li>실수령액에서 고정 지출과 저축 목표를 빼고, 매달 대출 상환에 쓸 수 있는 금액을 먼저 정하기</li>
+        <li>그 금액을 <a href="/">주담대 계산기</a>에 넣어 감당 가능한 대출 원금 구하기</li>
+        <li><a href="/dsr/">DSR 계산기</a>로 규제상 한도를 확인하고, 둘 중 작은 금액을 내 대출 상한으로 삼기</li>
+        <li><a href="/find-home/">내 집 찾기</a>에 그 금액과 보유 현금을 넣어 살 수 있는 집값 범위 정하기</li>
+      </ul>
+      <Tip>맞벌이라면 부부 합산 소득으로 계산하되, 한 사람 소득이 줄어드는 기간(육아휴직 등)에도 상환이 가능한지 함께 계산해 두세요.</Tip>
+    </>;
+  },
+
   'subscription-score': () => {
     /** 무주택기간(년) → 점수: 1년 미만 2점, 1년마다 2점, 15년 이상 32점 */
     const homeless = (y: number) => Math.min(32, 2 * (Math.floor(y) + 1));

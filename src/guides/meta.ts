@@ -3,6 +3,7 @@ export type GuideImage = 'steps' | 'salary' | 'stress' | 'ratio' | 'repay' | 'te
 export type GuideMeta = { slug: string; title: string; description: string; date: string; updated?: string; tag: string; tools: string[]; image: GuideImage };
 
 export const GUIDE_META: GuideMeta[] = [
+  { slug: 'loan-size-by-income', image: 'salary', tag: '대출한도', title: '대출은 얼마까지 괜찮을까: DSR 한도 말고 생활비로 정하는 법', description: 'DSR 40%는 은행이 빌려줄 수 있는 최대치일 뿐입니다. 연소득 대비 상환 비율 25%·30%·40%로 대출 규모를 비교하고, 금리가 오를 때 버틸 수 있는 수준을 정하는 방법을 정리했습니다.', date: '2026-11-30', tools: ['/', '/dsr/', '/find-home/'] },
   { slug: 'subscription-score', image: 'steps', tag: '청약', title: '청약 가점 84점 계산법: 무주택기간·부양가족·통장 점수 정리', description: '무주택기간 32점, 부양가족 35점, 청약통장 가입기간 17점으로 이뤄진 청약 가점을 어떻게 계산하는지, 가구 유형별 예시와 자주 틀리는 부분까지 정리했습니다.', date: '2026-11-27', tools: ['/find-home/', '/dsr/'] },
   { slug: 'jeonse-vs-buy-monthly-cost', image: 'cost', tag: '내 집 마련', title: '전세로 살까, 사서 살까: 1년 주거비 비교하는 법', description: '전세 보증금의 기회비용과 전세대출 이자, 매수 시 주담대 이자·취득세·중개보수를 1년 비용으로 바꿔 비교하고, 집값이 얼마나 올라야 매수가 유리한지 손익분기를 계산합니다.', date: '2026-11-25', tools: ['/', '/find-home/', '/dsr/'] },
   { slug: 'fixed-vs-variable-rate', image: 'rate', tag: '금리', title: '고정·변동·혼합·주기형 주담대, 금리 유형 고르는 법', description: '주택담보대출의 변동형, 혼합형, 주기형, 순수 고정형이 어떻게 다른지, 금리가 오를 때 10년간 이자가 얼마나 달라지는지와 스트레스 DSR 한도 차이까지 예시로 정리했습니다.', date: '2026-11-22', tools: ['/', '/dsr/'] },
