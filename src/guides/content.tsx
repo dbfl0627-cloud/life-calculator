@@ -34,6 +34,42 @@ function T({ caption, head, rows }: { caption: string; head: string[]; rows: (st
 const Tip = ({ children }: { children: ReactNode }) => <p className="guide-tip">{children}</p>;
 
 export const GUIDE_CONTENT: Record<string, () => ReactNode> = {
+  'presale-payment-schedule': () => {
+    const price = 60000, down = price * 0.1, mid = price * 0.6, rest = price * 0.3, midRate = 5.0, moveIn = 32;
+    const midMonths = [6, 10, 14, 18, 22, 26], each = mid / midMonths.length;
+    const midInterest = midMonths.reduce((s, m) => s + each * midRate / 100 * (moveIn - m) / 12, 0);
+    const tax = price * acquisitionTaxRate(price, false) / 100;
+    const needAtMoveIn = mid + rest; // 입주 때 갚아야 할 중도금대출 + 잔금
+    const cases = [['수도권 비규제 (LTV 70%)', 70], ['규제지역 무주택 (LTV 40%)', 40]].map(([label, ltv]) => {
+      const loan = price * (ltv as number) / 100;
+      return [label as string, kr(loan), kr(needAtMoveIn - loan), kr(needAtMoveIn - loan + midInterest + tax)];
+    });
+    return <>
+      <p>분양 아파트는 기존 아파트처럼 한 번에 값을 치르지 않고, 계약부터 입주까지 2~3년에 걸쳐 나눠 냅니다. 그래서 "당첨되면 어떻게든 되겠지"라고 생각하기 쉽지만, 실제로 돈이 가장 많이 필요한 순간은 <strong>입주할 때</strong>입니다. 분양가 {kr(price)} 아파트를 예로 단계별로 계산해 보겠습니다.</p>
+      <h2>1단계: 돈이 나가는 순서</h2>
+      <T caption={`분양가 ${kr(price)}, 흔한 비율(10%·60%·30%) 기준`} head={['단계', '비율', '금액', '보통 내는 방법']} rows={[
+        ['계약금', '10%', kr(down), '현금 (계약 직후)'],
+        ['중도금', '60%', kr(mid), '중도금 대출(집단대출)로 여러 번 나눠 납부'],
+        ['잔금', '30%', kr(rest), '입주 때 현금 + 잔금대출'],
+      ]}/>
+      <p>비율은 단지마다 다릅니다. 계약금이 20%인 단지도 있고, 중도금 일부를 직접 내야 하는 단지도 있으니 입주자모집공고의 '공급대금 납부 일정'을 꼭 확인하세요.</p>
+      <h2>2단계: 중도금 이자는 누가 내나</h2>
+      <p>중도금 대출 이자는 단지에 따라 <strong>무이자</strong>(건설사 부담), <strong>이자후불제</strong>(입주 때 한꺼번에 정산), 또는 매달 직접 내는 방식이 있습니다. 이자후불제라면 입주 때 목돈이 하나 더 생깁니다. 중도금 {kr(mid)}을 6번에 나눠 계약 후 {midMonths.join('·')}개월째 받고, {moveIn}개월째 입주하며 금리가 연 {midRate}%라고 가정하면 입주 때 정산할 이자는 약 {kr(midInterest)}입니다.</p>
+      <h2>3단계: 입주 때 필요한 돈</h2>
+      <p>입주할 때는 중도금 대출 {kr(mid)}을 갚고 잔금 {kr(rest)}을 내야 하므로, 합쳐서 {kr(needAtMoveIn)}이 필요합니다. 보통 이 돈을 잔금대출(주담대)로 바꾸는데, 이때 <strong>입주 시점의 LTV·DSR 규제</strong>가 적용됩니다.</p>
+      <T caption={`입주 때 현금 필요액 (분양가 ${kr(price)}, 대출은 LTV 한도까지 나온다고 가정)`} head={['지역', '잔금대출 한도', '대출 외 필요 현금', '이자후불·취득세 포함']} rows={cases}/>
+      <p>취득세는 약 {kr(tax)}(1주택, 85㎡ 이하, 감면 전)으로 넣었습니다. 연봉이 낮아 DSR 한도가 LTV보다 작다면 필요한 현금은 더 늘어납니다. 잔금대출의 기준 가격(분양가·시세·감정가)은 은행마다 다를 수 있습니다.</p>
+      <h2>당첨 전에 확인할 것</h2>
+      <ul>
+        <li>계약금을 대출 없이 낼 수 있는지, 계약금 비율이 10%인지 20%인지</li>
+        <li>중도금 대출이 무이자인지 이자후불제인지, 중도금 대출이 어느 은행·어떤 조건으로 나오는지</li>
+        <li>입주 예정 시기에 지금 살고 있는 집의 전세 보증금을 돌려받을 수 있는지</li>
+        <li>입주 시점 금리가 지금보다 1%p 높아도 DSR 한도가 충분한지</li>
+      </ul>
+      <Tip>입주 때 필요한 현금과 대출 한도는 <a href="/find-home/">내 집 찾기</a>에 분양가를 넣으면 한 번에 볼 수 있고, LTV와 DSR은 <a href="/ltv/">LTV 계산기</a>와 <a href="/dsr/">DSR 계산기</a>로 따로 확인할 수 있습니다.</Tip>
+    </>;
+  },
+
   'loan-size-by-income': () => {
     const rate = 4.98, years = 30, incomes = [5000, 7000, 10000], ratios = [25, 30, 40];
     const loanAt = (income: number, ratio: number, r = rate) => principalFrom(income * ratio / 100 / 12, r, years);

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-labelledby="t"><title id="t">12월 분양 예정 2만 3천 가구 중 11월에는 계획의 56%만 분양된 것을 원형 게이지로 표현한 일러스트</title>
+<rect width="420" height="300" rx="24" fill="#eef5fc"/>
+<circle cx="130" cy="150" r="86" fill="none" stroke="#bcd6ee" stroke-width="30"/>
+<circle cx="130" cy="150" r="86" fill="none" stroke="#216baa" stroke-width="30" stroke-dasharray="302.6 540.4" transform="rotate(-90 130 150)"/>
+<text x="130" y="162" text-anchor="middle" font-size="38" font-weight="900" fill="#0b2545" font-family="system-ui, -apple-system, sans-serif">56%</text>
+<text x="310" y="110" text-anchor="middle" font-size="40" font-weight="900" fill="#0d4177" font-family="system-ui, -apple-system, sans-serif">2.3만</text>
+<text x="310" y="146" text-anchor="middle" font-size="20" font-weight="800" fill="#216baa" font-family="system-ui, -apple-system, sans-serif">12월 분양 예정</text>
+<rect x="250" y="180" width="120" height="44" rx="12" fill="#f2c14e"/>
+<text x="310" y="210" text-anchor="middle" font-size="20" font-weight="900" fill="#0b2545" font-family="system-ui, -apple-system, sans-serif">일정 변동</text>
+</svg>
