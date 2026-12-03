@@ -1,8 +1,10 @@
 /** 가이드(정보 글) 목록. 새 글은 여기에 추가하고 content.tsx에 본문을 넣으면 메뉴·sitemap·구조화 데이터에 자동 반영됩니다. */
-export type GuideImage = 'steps' | 'salary' | 'stress' | 'ratio' | 'repay' | 'term' | 'rate' | 'grace' | 'cost' | 'tag' | 'switch';
+export type GuideImage = 'steps' | 'salary' | 'stress' | 'ratio' | 'repay' | 'term' | 'rate' | 'grace' | 'cost' | 'tag' | 'switch' | 'capgain' | 'convert';
 export type GuideMeta = { slug: string; title: string; description: string; date: string; updated?: string; tag: string; tools: string[]; image: GuideImage };
 
 export const GUIDE_META: GuideMeta[] = [
+  { slug: 'jeonse-to-monthly-rent-conversion', image: 'convert', tag: '전월세', title: '전세를 월세로 돌릴 때: 전월세 전환율 상한과 계약갱신청구권 계산법', description: '보증금 일부를 월세로 바꿀 때 법정 상한(기준금리 + 2%p)으로 월세를 계산하는 방법, 계약갱신청구권의 5% 인상 한도와 청구 기간, 월세 전환과 전세대출의 매달 부담 비교를 정리했습니다.', date: '2026-12-03', tools: ['/', '/find-home/'] },
+  { slug: 'capital-gains-one-home', image: 'capgain', tag: '세금', title: '1주택 양도세 계산법: 12억 비과세와 장기보유특별공제, 2028년부터 달라지는 것', description: '1세대 1주택 비과세 요건, 12억원 초과 고가주택의 과세 대상 차익 계산, 장기보유특별공제가 2028·2029년 거주 중심으로 바뀌면 실제 거주 기간별로 세금이 얼마나 달라지는지 계산했습니다.', date: '2026-12-02', tools: ['/find-home/'] },
   { slug: 'presale-payment-schedule', image: 'cost', tag: '청약', title: '분양 아파트 자금 일정: 계약금·중도금·잔금은 언제 얼마가 필요할까', description: '분양 아파트는 계약금, 중도금, 잔금으로 나눠 돈을 냅니다. 분양가 6억원 예시로 단계별 필요 현금, 중도금 이자후불제 이자, 입주 때 잔금대출 한도와 부족 자금을 계산하는 방법을 정리했습니다.', date: '2026-12-01', tools: ['/find-home/', '/ltv/', '/dsr/'] },
   { slug: 'loan-size-by-income', image: 'salary', tag: '대출한도', title: '대출은 얼마까지 괜찮을까: DSR 한도 말고 생활비로 정하는 법', description: 'DSR 40%는 은행이 빌려줄 수 있는 최대치일 뿐입니다. 연소득 대비 상환 비율 25%·30%·40%로 대출 규모를 비교하고, 금리가 오를 때 버틸 수 있는 수준을 정하는 방법을 정리했습니다.', date: '2026-11-30', tools: ['/', '/dsr/', '/find-home/'] },
   { slug: 'subscription-score', image: 'steps', tag: '청약', title: '청약 가점 84점 계산법: 무주택기간·부양가족·통장 점수 정리', description: '무주택기간 32점, 부양가족 35점, 청약통장 가입기간 17점으로 이뤄진 청약 가점을 어떻게 계산하는지, 가구 유형별 예시와 자주 틀리는 부분까지 정리했습니다.', date: '2026-11-27', tools: ['/find-home/', '/dsr/'] },

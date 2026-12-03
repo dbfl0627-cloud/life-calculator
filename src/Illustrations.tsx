@@ -349,3 +349,43 @@ export function SwitchIllustration({ uid = '' }: U = {}) {
     <rect x="186" y="232" width="48" height="10" rx="5" fill="#0b2545"/>
   </Frame>;
 }
+
+/** 양도세: 12억 기준선을 넘은 집 + 실제 거주 연수 칸(1칸 = 8%) */
+export function CapitalGainIllustration({ uid = '' }: U = {}) {
+  return <Frame id={`illust-capgain${uid}`} title="12억원 기준선 위로 솟은 집과, 실제로 산 햇수만큼 칸이 채워지는 장기거주 공제를 표현한 일러스트">
+    <line x1="34" y1="118" x2="196" y2="118" stroke="#e05a4f" strokeWidth="3" strokeDasharray="8 6"/>
+    <rect x="144" y="96" width="52" height="22" rx="11" fill="#e05a4f"/>
+    <text x="170" y="112" textAnchor="middle" fontSize="13" fontWeight="900" fill="#fff" fontFamily={FONT}>12억</text>
+    <path d="M44 150 L106 96 L168 150 Z" fill="#0d4177"/>
+    <rect x="58" y="146" width="96" height="104" rx="6" fill="#fff" stroke="#c9d9ea" strokeWidth="2"/>
+    <rect x="72" y="166" width="28" height="26" rx="4" fill="#d4e5f4"/>
+    <rect x="112" y="196" width="28" height="54" rx="4" fill="#216baa"/>
+    <circle cx="134" cy="224" r="3" fill="#f2c14e"/>
+    <rect x="216" y="70" width="170" height="128" rx="16" fill="#fff" stroke="#c9d9ea" strokeWidth="2"/>
+    <text x="301" y="102" textAnchor="middle" fontSize="16" fontWeight="800" fill="#0d4177" fontFamily={FONT}>거주 1년 = 8%</text>
+    {Array.from({ length: 10 }, (_, i) => <rect key={i} x={234 + (i % 5) * 28} y={118 + Math.floor(i / 5) * 32} width="22" height="24" rx="5" fill={i < 6 ? '#216baa' : '#d4e5f4'}/>)}
+    <rect x="248" y="212" width="106" height="30" rx="15" fill="#f2c14e"/>
+    <text x="301" y="233" textAnchor="middle" fontSize="16" fontWeight="900" fill="#0b2545" fontFamily={FONT}>최대 80%</text>
+  </Frame>;
+}
+
+/** 전월세 전환: 보증금 금고에서 매달 나가는 월세 동전으로, 가운데 전환율 */
+export function RentConvertIllustration({ uid = '' }: U = {}) {
+  return <Frame id={`illust-convert${uid}`} title="전세 보증금 일부가 전환율 5.25%를 거쳐 매달 내는 월세 동전으로 바뀌는 모습을 표현한 일러스트">
+    <rect x="36" y="96" width="112" height="140" rx="14" fill="#0d4177"/>
+    <rect x="50" y="110" width="84" height="112" rx="10" fill="#216baa"/>
+    <circle cx="92" cy="160" r="22" fill="#eef5fc"/>
+    <circle cx="92" cy="160" r="6" fill="#0d4177"/>
+    <path d="M92 138 V148 M92 172 V182 M70 160 H80 M104 160 H114" stroke="#0d4177" strokeWidth="4" strokeLinecap="round"/>
+    <text x="92" y="84" textAnchor="middle" fontSize="16" fontWeight="800" fill="#0d4177" fontFamily={FONT}>보증금</text>
+    <path d="M158 150 C190 112, 236 112, 266 150" stroke="#4f93cf" strokeWidth="5" fill="none" strokeLinecap="round"/>
+    <path d="M254 140 L268 153 L250 158" stroke="#4f93cf" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+    <rect x="162" y="56" width="98" height="44" rx="12" fill="#f2c14e"/>
+    <text x="211" y="86" textAnchor="middle" fontSize="24" fontWeight="900" fill="#0b2545" fontFamily={FONT}>5.25%</text>
+    {[0, 1, 2, 3].map(i => <g key={i}>
+      <ellipse cx="330" cy={232 - i * 20} rx="40" ry="11" fill="#bcd6ee"/>
+      <ellipse cx="330" cy={226 - i * 20} rx="40" ry="11" fill="#4f93cf"/>
+    </g>)}
+    <text x="330" y="140" textAnchor="middle" fontSize="16" fontWeight="800" fill="#216baa" fontFamily={FONT}>매달 월세</text>
+  </Frame>;
+}
