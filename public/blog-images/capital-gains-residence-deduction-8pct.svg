@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-labelledby="t"><title id="t">양도세 장기보유특별공제가 2029년부터 보유 공제 없이 거주 1년당 8%로 바뀌는 것을 저울로 표현한 일러스트</title>
+<rect width="420" height="300" rx="24" fill="#eef5fc"/>
+<rect x="196" y="78" width="8" height="160" rx="4" fill="#0d4177"/>
+<rect x="150" y="234" width="100" height="16" rx="8" fill="#0d4177"/>
+<rect x="70" y="70" width="260" height="8" rx="4" fill="#216baa" transform="rotate(-12 200 74)"/>
+<line x1="85" y1="100" x2="85" y2="108" stroke="#4f93cf" stroke-width="3"/>
+<path d="M45 146 h80 a40 22 0 0 1 -80 0z" fill="#bcd6ee"/>
+<path d="M65 146 v-22 l20 -16 l20 16 v22z" fill="#fff" stroke="#216baa" stroke-width="4"/>
+<rect x="79" y="130" width="12" height="16" fill="#f2c14e"/>
+<line x1="315" y1="50" x2="315" y2="80" stroke="#4f93cf" stroke-width="3"/>
+<path d="M275 80 h80 a40 22 0 0 1 -80 0z" fill="#d4e5f4"/>
+<text x="315" y="128" text-anchor="middle" font-size="18" font-weight="800" fill="#4f93cf" font-family="system-ui, -apple-system, sans-serif">보유 0%</text>
+<text x="85" y="208" text-anchor="middle" font-size="40" font-weight="900" fill="#0b2545" font-family="system-ui, -apple-system, sans-serif">8%</text>
+<text x="85" y="236" text-anchor="middle" font-size="20" font-weight="800" fill="#216baa" font-family="system-ui, -apple-system, sans-serif">거주 1년당</text>
+<rect x="270" y="170" width="96" height="44" rx="12" fill="#f2c14e"/>
+<text x="318" y="200" text-anchor="middle" font-size="22" font-weight="900" fill="#0b2545" font-family="system-ui, -apple-system, sans-serif">2029</text>
+</svg>
