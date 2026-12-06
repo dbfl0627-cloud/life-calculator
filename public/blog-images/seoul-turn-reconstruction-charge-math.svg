@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-labelledby="t"><title id="t">서울 아파트값이 95주 만에 하락한 가운데 재건축 아파트에 6천만원 부담금 청구서가 붙는 모습을 표현한 일러스트</title>
+<rect width="420" height="300" rx="24" fill="#eef5fc"/>
+<rect x="40" y="250" width="180" height="10" rx="5" fill="#bcd6ee"/>
+<rect x="60" y="120" width="56" height="130" rx="6" fill="#216baa"/>
+<rect x="124" y="90" width="72" height="160" rx="6" fill="#0d4177"/>
+<rect x="72" y="136" width="12" height="12" fill="#d4e5f4"/><rect x="92" y="136" width="12" height="12" fill="#d4e5f4"/>
+<rect x="72" y="164" width="12" height="12" fill="#d4e5f4"/><rect x="92" y="164" width="12" height="12" fill="#d4e5f4"/>
+<rect x="72" y="192" width="12" height="12" fill="#d4e5f4"/><rect x="92" y="192" width="12" height="12" fill="#d4e5f4"/>
+<rect x="138" y="108" width="14" height="14" fill="#bcd6ee"/><rect x="168" y="108" width="14" height="14" fill="#bcd6ee"/>
+<rect x="138" y="138" width="14" height="14" fill="#bcd6ee"/><rect x="168" y="138" width="14" height="14" fill="#bcd6ee"/>
+<rect x="138" y="168" width="14" height="14" fill="#bcd6ee"/><rect x="168" y="168" width="14" height="14" fill="#bcd6ee"/>
+<rect x="148" y="214" width="24" height="36" fill="#f2c14e"/>
+<rect x="40" y="36" width="120" height="44" rx="22" fill="#0b2545"/>
+<path d="M62 50 v16 M55 59 l7 8 l7 -8" stroke="#e05a4f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="108" y="66" text-anchor="middle" font-size="22" font-weight="900" fill="#eef5fc" font-family="system-ui, -apple-system, sans-serif">95주</text>
+<path d="M236 52 h144 v186 l-12 10 l-12 -10 l-12 10 l-12 -10 l-12 10 l-12 -10 l-12 10 l-12 -10 l-12 10 l-12 -10 l-12 10 l-12 -10 z" fill="#d4e5f4" stroke="#bcd6ee" stroke-width="4" stroke-linejoin="round"/>
+<text x="308" y="98" text-anchor="middle" font-size="24" font-weight="900" fill="#0d4177" font-family="system-ui, -apple-system, sans-serif">부담금</text>
+<rect x="256" y="114" width="104" height="6" rx="3" fill="#bcd6ee"/>
+<text x="308" y="168" text-anchor="middle" font-size="40" font-weight="900" fill="#e05a4f" font-family="system-ui, -apple-system, sans-serif">6천만</text>
+<rect x="256" y="190" width="70" height="6" rx="3" fill="#bcd6ee"/>
+<rect x="256" y="206" width="90" height="6" rx="3" fill="#bcd6ee"/>
+</svg>

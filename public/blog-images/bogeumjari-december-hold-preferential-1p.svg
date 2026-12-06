@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-labelledby="t"><title id="t">보금자리론 50년 금리 5.30%가 우대 1%p로 4.30%가 되는 모습을 계단으로 표현</title>
+<rect width="420" height="300" rx="24" fill="#eef5fc"/><rect x="30" y="250" width="360" height="10" rx="5" fill="#d4e5f4"/>
+<rect x="56" y="86" width="140" height="160" rx="14" fill="#4f93cf"/>
+<text x="126" y="150" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" font-family="system-ui, -apple-system, sans-serif">5.30%</text>
+<text x="126" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#eef5fc" font-family="system-ui, -apple-system, sans-serif">기본</text>
+<rect x="224" y="138" width="140" height="108" rx="14" fill="#0d4177"/>
+<text x="294" y="196" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" font-family="system-ui, -apple-system, sans-serif">4.30%</text>
+<text x="294" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#bcd6ee" font-family="system-ui, -apple-system, sans-serif">우대</text>
+<circle cx="210" cy="70" r="36" fill="#f2c14e"/>
+<text x="210" y="78" text-anchor="middle" font-size="20" font-weight="900" fill="#0b2545" font-family="system-ui, -apple-system, sans-serif">-1%p</text>
+</svg>
