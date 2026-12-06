@@ -53,7 +53,7 @@ const SIDO = Object.keys(SGG_MAP);
 const sggOf = (sido: string) => SGG_MAP[sido] ?? [];
 /** 시도 → 지역 구분 기본값 (서울은 전역 규제지역, 경기·인천은 수도권 비규제로 두고 필요하면 직접 변경) */
 const regionOfSido = (sido: string): Region => sido === '서울특별시' ? 'regulated' : (sido === '경기도' || sido === '인천광역시') ? 'capital' : 'local';
-/** 2025.10.15 대책 기준 경기도 규제지역(시군구 코드). 서울은 전역 규제지역. 지정이 바뀌면 여기만 수정하세요. */
+/** 경기도 규제지역(시군구 코드, regulations.ts). 서울은 전역 규제지역. 화성시는 동탄구만 규제지역이라 수도권 기본값으로 두니 필요하면 직접 변경. */
 const REGULATED_GG = new Set(Object.keys(REGULATED_GYEONGGI));
 const regionOf = (sido: string, lawd: string): Region => sido === '서울특별시' || REGULATED_GG.has(lawd) ? 'regulated' : regionOfSido(sido);
 /** 지역·생애최초 여부별 LTV 대표값(%) */
