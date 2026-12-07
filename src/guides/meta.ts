@@ -1,8 +1,12 @@
 /** 가이드(정보 글) 목록. 새 글은 여기에 추가하고 content.tsx에 본문을 넣으면 메뉴·sitemap·구조화 데이터에 자동 반영됩니다. */
-export type GuideImage = 'steps' | 'salary' | 'stress' | 'ratio' | 'repay' | 'term' | 'rate' | 'grace' | 'cost' | 'tag' | 'switch' | 'capgain' | 'convert';
+export type GuideImage = 'steps' | 'salary' | 'stress' | 'ratio' | 'repay' | 'term' | 'rate' | 'grace' | 'cost' | 'tag' | 'switch' | 'capgain' | 'convert' | 'firsthome' | 'dsrstack' | 'checklist' | 'shield';
 export type GuideMeta = { slug: string; title: string; description: string; date: string; updated?: string; tag: string; tools: string[]; image: GuideImage };
 
 export const GUIDE_META: GuideMeta[] = [
+  { slug: 'jeonse-guarantee-126-rule', image: 'shield', tag: '전월세', title: '전세보증보험 가입 가능한 보증금 계산법: 공시가격 126% 룰', description: 'HUG 전세보증금 반환보증에 가입하려면 보증금과 선순위 대출 합계가 공시가격의 126% 이하여야 합니다. 공시가격과 근저당 금액별로 가입 가능한 최대 보증금을 계산하고, 계약 전 확인할 순서를 정리했습니다.', date: '2026-12-07', tools: ['/find-home/', '/'] },
+  { slug: 'balance-day-loan-checklist', image: 'checklist', tag: '내 집 마련', title: '계약부터 잔금일까지: 주담대 실행 체크리스트', description: '집을 계약한 뒤 잔금일까지 대출 신청 시기, 필요 서류, 하지 말아야 할 일, 잔금 당일 순서와 취득세 신고까지 시간 순서대로 정리하고 시점별 필요한 현금을 계산했습니다.', date: '2026-12-06', tools: ['/find-home/', '/dsr/', '/ltv/'] },
+  { slug: 'dsr-what-counts', image: 'dsrstack', tag: '대출한도', title: 'DSR에 들어가는 빚, 빠지는 빚: 신용대출·마이너스통장이 한도를 깎는 크기', description: '신용대출은 5년, 마이너스통장은 한도 전액으로 계산되는 DSR 산정 방식과 제외되는 대출을 정리하고, 기존 빚에 따라 주담대 한도가 얼마나 줄어드는지 계산했습니다.', date: '2026-12-05', tools: ['/dsr/', '/'] },
+  { slug: 'first-home-benefits', image: 'firsthome', tag: '내 집 마련', title: '생애최초 주택 구입 혜택: LTV 70%와 취득세 200만원 감면, 지켜야 할 조건', description: '생애최초 구입자의 LTV 상향(규제지역 40%→70%)과 대출 상한, 12억원 이하 주택 취득세 최대 200만원 감면, 6개월 전입·3년 내 매각 추징 같은 조건을 예시와 함께 정리했습니다.', date: '2026-12-04', tools: ['/ltv/', '/dsr/', '/find-home/'] },
   { slug: 'jeonse-to-monthly-rent-conversion', image: 'convert', tag: '전월세', title: '전세를 월세로 돌릴 때: 전월세 전환율 상한과 계약갱신청구권 계산법', description: '보증금 일부를 월세로 바꿀 때 법정 상한(기준금리 + 2%p)으로 월세를 계산하는 방법, 계약갱신청구권의 5% 인상 한도와 청구 기간, 월세 전환과 전세대출의 매달 부담 비교를 정리했습니다.', date: '2026-12-03', tools: ['/', '/find-home/'] },
   { slug: 'capital-gains-one-home', image: 'capgain', tag: '세금', title: '1주택 양도세 계산법: 12억 비과세와 장기보유특별공제, 2028년부터 달라지는 것', description: '1세대 1주택 비과세 요건, 12억원 초과 고가주택의 과세 대상 차익 계산, 장기보유특별공제가 2028·2029년 거주 중심으로 바뀌면 실제 거주 기간별로 세금이 얼마나 달라지는지 계산했습니다.', date: '2026-12-02', tools: ['/find-home/'] },
   { slug: 'presale-payment-schedule', image: 'cost', tag: '청약', title: '분양 아파트 자금 일정: 계약금·중도금·잔금은 언제 얼마가 필요할까', description: '분양 아파트는 계약금, 중도금, 잔금으로 나눠 돈을 냅니다. 분양가 6억원 예시로 단계별 필요 현금, 중도금 이자후불제 이자, 입주 때 잔금대출 한도와 부족 자금을 계산하는 방법을 정리했습니다.', date: '2026-12-01', tools: ['/find-home/', '/ltv/', '/dsr/'] },

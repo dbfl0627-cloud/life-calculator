@@ -389,3 +389,71 @@ export function RentConvertIllustration({ uid = '' }: U = {}) {
     <text x="330" y="140" textAnchor="middle" fontSize="16" fontWeight="800" fill="#216baa" fontFamily={FONT}>매달 월세</text>
   </Frame>;
 }
+
+/** 생애최초: 리본 배지를 단 첫 집 + LTV 40% → 70% 막대 */
+export function FirstHomeIllustration({ uid = '' }: U = {}) {
+  return <Frame id={`illust-firsthome${uid}`} title="리본 배지를 단 첫 집과, 생애최초 LTV가 40%에서 70%로 올라가는 막대를 표현한 일러스트">
+    <path d="M40 140 L110 84 L180 140 Z" fill="#216baa"/>
+    <rect x="56" y="136" width="108" height="114" rx="6" fill="#fff" stroke="#c9d9ea" strokeWidth="2"/>
+    <rect x="94" y="190" width="32" height="60" rx="4" fill="#0d4177"/>
+    <rect x="70" y="154" width="24" height="22" rx="3" fill="#d4e5f4"/><rect x="126" y="154" width="24" height="22" rx="3" fill="#d4e5f4"/>
+    <circle cx="164" cy="104" r="22" fill="#f2c14e"/>
+    <path d="M152 122 L146 146 L158 140 L164 150 L166 124 Z" fill="#e05a4f"/>
+    <text x="164" y="110" textAnchor="middle" fontSize="15" fontWeight="900" fill="#0b2545" fontFamily={FONT}>첫집</text>
+    <rect x="236" y="170" width="52" height="80" rx="8" fill="#bcd6ee"/>
+    <rect x="312" y="110" width="52" height="140" rx="8" fill="#216baa"/>
+    <text x="262" y="160" textAnchor="middle" fontSize="20" fontWeight="800" fill="#4f93cf" fontFamily={FONT}>40%</text>
+    <text x="338" y="98" textAnchor="middle" fontSize="26" fontWeight="900" fill="#0b2545" fontFamily={FONT}>70%</text>
+    <path d="M276 128 C292 104, 300 100, 306 98" stroke="#f2c14e" strokeWidth="4" fill="none" strokeLinecap="round"/>
+    <text x="300" y="60" textAnchor="middle" fontSize="16" fontWeight="800" fill="#0d4177" fontFamily={FONT}>LTV</text>
+  </Frame>;
+}
+
+/** DSR: 연소득 40% 선 아래 쌓이는 대출 블록 */
+export function DsrStackIllustration({ uid = '' }: U = {}) {
+  const blocks = [{ h: 90, c: '#216baa', t: '주담대' }, { h: 34, c: '#4f93cf', t: '신용' }, { h: 26, c: '#f2c14e', t: '마통' }];
+  let y = 250;
+  return <Frame id={`illust-dsrstack${uid}`} title="연소득 40% 기준선 아래에 주담대, 신용대출, 마이너스통장 블록이 쌓여 한도를 채우는 모습을 표현한 일러스트">
+    <rect x="60" y="60" width="130" height="190" rx="12" fill="#fff" stroke="#c9d9ea" strokeWidth="2"/>
+    {blocks.map(b => { y -= b.h; return <g key={b.t}>
+      <rect x="72" y={y} width="106" height={b.h - 4} rx="6" fill={b.c}/>
+      <text x="125" y={y + b.h / 2 + 4} textAnchor="middle" fontSize="13" fontWeight="800" fill={b.c === '#f2c14e' ? '#0b2545' : '#fff'} fontFamily={FONT}>{b.t}</text>
+    </g>; })}
+    <line x1="44" y1="96" x2="210" y2="96" stroke="#e05a4f" strokeWidth="3" strokeDasharray="8 6"/>
+    <text x="276" y="108" textAnchor="middle" fontSize="40" fontWeight="900" fill="#e05a4f" fontFamily={FONT}>40%</text>
+    <text x="276" y="140" textAnchor="middle" fontSize="16" fontWeight="800" fill="#0d4177" fontFamily={FONT}>연소득 기준</text>
+    <rect x="232" y="172" width="90" height="34" rx="17" fill="#d4e5f4"/>
+    <text x="277" y="194" textAnchor="middle" fontSize="14" fontWeight="800" fill="#216baa" fontFamily={FONT}>마통=한도</text>
+  </Frame>;
+}
+
+/** 잔금 체크리스트: 클립보드 체크 항목 + D-day 배지 */
+export function ChecklistIllustration({ uid = '' }: U = {}) {
+  return <Frame id={`illust-checklist${uid}`} title="체크 표시가 차례로 채워지는 클립보드와 잔금일 D-day 배지를 표현한 일러스트">
+    <rect x="70" y="52" width="170" height="198" rx="14" fill="#fff" stroke="#c9d9ea" strokeWidth="2"/>
+    <rect x="120" y="40" width="70" height="26" rx="8" fill="#0d4177"/>
+    {[0, 1, 2, 3].map(i => <g key={i}>
+      <rect x="90" y={88 + i * 38} width="24" height="24" rx="6" fill={i < 3 ? '#216baa' : '#fff'} stroke="#216baa" strokeWidth="3"/>
+      {i < 3 && <path d={`M96 ${100 + i * 38} l5 5 l9 -10`} stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round"/>}
+      <rect x="126" y={94 + i * 38} width={i % 2 ? 72 : 94} height="12" rx="6" fill={i < 3 ? '#bcd6ee' : '#d4e5f4'}/>
+    </g>)}
+    <circle cx="316" cy="132" r="58" fill="#f2c14e"/>
+    <text x="316" y="128" textAnchor="middle" fontSize="28" fontWeight="900" fill="#0b2545" fontFamily={FONT}>D-day</text>
+    <text x="316" y="156" textAnchor="middle" fontSize="16" fontWeight="800" fill="#0d4177" fontFamily={FONT}>잔금일</text>
+  </Frame>;
+}
+
+/** 전세보증보험 126% 룰: 공시가격 막대 위 126% 선과 보증 방패 */
+export function ShieldIllustration({ uid = '' }: U = {}) {
+  return <Frame id={`illust-shield${uid}`} title="공시가격 막대 위에 126% 기준선을 긋고 그 아래 보증금을 방패가 지키는 전세보증보험 일러스트">
+    <rect x="50" y="150" width="120" height="96" rx="10" fill="#bcd6ee"/>
+    <text x="110" y="206" textAnchor="middle" fontSize="15" fontWeight="800" fill="#0d4177" fontFamily={FONT}>공시가격</text>
+    <rect x="200" y="96" width="120" height="150" rx="10" fill="#216baa"/>
+    <text x="260" y="182" textAnchor="middle" fontSize="15" fontWeight="800" fill="#fff" fontFamily={FONT}>보증금+대출</text>
+    <line x1="40" y1="90" x2="340" y2="90" stroke="#e05a4f" strokeWidth="4" strokeDasharray="10 7"/>
+    <rect x="44" y="52" width="92" height="30" rx="15" fill="#e05a4f"/>
+    <text x="90" y="73" textAnchor="middle" fontSize="15" fontWeight="900" fill="#fff" fontFamily={FONT}>126%</text>
+    <path d="M362 108 L396 120 V150 C396 170 382 182 362 190 C342 182 328 170 328 150 V120 Z" fill="#0b2545"/>
+    <path d="M348 148 l10 10 l18 -20" stroke="#f2c14e" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+  </Frame>;
+}

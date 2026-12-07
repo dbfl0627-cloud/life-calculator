@@ -3,6 +3,7 @@ import { calculateLoan, type Method } from '../calc';
 import { koreanAmount } from '../format';
 import { RATE, payment, principalFrom, won } from '../Examples';
 import { acquisitionTaxRate } from '../FindHome';
+import { REGION_RULES, regionLoanCap } from '../regulations';
 
 /**
  * 가이드 본문. 표와 예시 숫자는 빌드할 때 계산기와 같은 공식으로 직접 계산합니다.
@@ -34,6 +35,162 @@ function T({ caption, head, rows }: { caption: string; head: string[]; rows: (st
 const Tip = ({ children }: { children: ReactNode }) => <p className="guide-tip">{children}</p>;
 
 export const GUIDE_CONTENT: Record<string, () => ReactNode> = {
+  'jeonse-guarantee-126-rule': () => {
+    const cap = (official: number, senior = 0) => Math.max(0, official * 1.26 - senior);
+    const rows = [[20000, 0], [30000, 0], [30000, 10000], [40000, 0], [40000, 15000]].map(([o, d]) => [kr(o), d ? kr(d) : '없음', kr(o * 1.26), kr(cap(o, d))]);
+    const o = 30000, deposit = 40000, need = deposit / 1.26;
+    return <>
+      <p>전세 계약에서 가장 무서운 건 계약이 끝났는데 보증금을 돌려받지 못하는 상황입니다. 이를 막아 주는 것이 전세보증금 반환보증(흔히 '전세보증보험')입니다. 그런데 막상 가입하려고 보면 "이 집은 보증금이 높아서 가입이 안 된다"는 답을 듣는 경우가 있습니다. 그 기준이 흔히 말하는 <strong>공시가격 126% 룰</strong>입니다. 이 글은 계약 전에 가입 가능 여부를 스스로 계산해 보는 방법을 정리한 것입니다.</p>
+      <h2>126%는 어떻게 나온 숫자일까</h2>
+      <p>주택도시보증공사(HUG) 반환보증은 공시가격이 있는 주택이라면 공시가격의 140%를 주택가격으로 보고, 그 주택가격의 90%까지를 보증 대상으로 인정하는 구조로 알려져 있습니다. 140% × 90% = 126%이므로, <strong>전세보증금과 선순위 채권(근저당 등)을 더한 금액이 공시가격의 126% 이하</strong>여야 가입할 수 있다는 뜻입니다. 보증금 자체에도 수도권 7억원, 그 밖의 지역 5억원이라는 상한이 있습니다.</p>
+      <h2>공시가격과 근저당별 가입 가능한 최대 보증금</h2>
+      <T caption="보증금 + 선순위 채권 ≤ 공시가격 × 126% 기준 (보증금 상한 별도)" head={['공시가격', '선순위 근저당', '126% 한도', '가능한 최대 보증금']} rows={rows}/>
+      <p>같은 공시가격 3억원 집이라도 근저당이 1억원 잡혀 있으면 가입 가능한 보증금이 3억 7,800만원에서 2억 7,800만원으로 줄어듭니다. 근저당 금액은 등기부등본의 '을구'에서 확인할 수 있고, 실제 대출 잔액이 아니라 <strong>채권최고액</strong>(보통 대출금의 120% 안팎)으로 계산되는 경우가 많다는 점도 기억해 두세요.</p>
+      <h2>거꾸로 계산하기: 이 보증금이면 공시가격이 얼마여야 할까</h2>
+      <p>보증금 4억원짜리 전세를 보고 있다면, 근저당이 없다는 전제에서 공시가격이 최소 {kr(need)} 이상이어야 126% 안에 들어옵니다. 공시가격 {kr(o)}인 집이라면 한도는 {kr(o * 1.26)}이라 보증금 4억원으로는 가입이 어렵고, {kr(deposit - o * 1.26)}만큼 보증금을 낮추거나 다른 집을 찾아야 합니다.</p>
+      <h2>계약 전에 이 순서로 확인하세요</h2>
+      <ul>
+        <li>부동산 공시가격 알리미에서 그 집의 올해 공시가격 확인하기 (아파트는 매년 4월 말 새로 공시)</li>
+        <li>등기부등본을 떼서 근저당 채권최고액, 압류·경매 신청 여부 확인하기</li>
+        <li>보증금 + 채권최고액이 공시가격의 126% 이하인지 계산하기</li>
+        <li>계약서에 "보증보험 가입이 거절되면 계약을 해제하고 계약금을 돌려준다"는 특약 넣기</li>
+        <li>가입은 잔금일과 전입신고일 중 늦은 날부터 계약 기간의 절반이 지나기 전까지 가능하니, 입주 직후 바로 신청하기</li>
+      </ul>
+      <Tip>요건과 보증료율은 HUG 정책에 따라 바뀔 수 있으니, 계약 전 HUG 홈페이지나 앱에서 최신 기준과 예상 보증료를 꼭 확인하세요. 전세와 매매의 월 부담 비교는 <a href="/guide/jeonse-vs-buy-monthly-cost/">전세 vs 매수 월 비용 가이드</a>를, 예산 안의 아파트 실거래가는 <a href="/find-home/">내 집 찾기</a>를 참고하세요.</Tip>
+    </>;
+  },
+
+  'balance-day-loan-checklist': () => {
+    const price = 80000, down = price * 0.1, ltv = REGION_RULES.capital.ltv, loan = Math.min(price * ltv / 100, regionLoanCap('capital', price));
+    const tax = price * acquisitionTaxRate(price, false) / 100, fee = brokerFee(price), cashAtClose = price - down - loan;
+    return <>
+      <p>집을 계약하고 나면 잔금일까지 보통 두세 달이 남습니다. 이 기간에 대출 신청 시기를 놓치거나 새 빚을 하나 더 만들면, 잔금일에 대출이 예상보다 적게 나와 곤란해질 수 있습니다. 계약 전부터 잔금 당일까지 해야 할 일을 시간 순서대로 정리했습니다.</p>
+      <h2>먼저 돈이 언제 얼마나 나가는지 적어 보세요</h2>
+      <p>수도권 비규제지역 {kr(price)} 아파트를 계약금 10%로 사고, 잔금 때 LTV {ltv}%까지 대출을 받는다고 가정했습니다(85㎡ 이하 1주택, 감면 전).</p>
+      <T caption={`${kr(price)} 아파트, 시점별 필요한 현금`} head={['시점', '항목', '금액']} rows={[
+        ['계약일', '계약금 (10%)', kr(down)],
+        ['잔금일', `잔금 − 주담대 ${kr(loan)}`, kr(cashAtClose)],
+        ['잔금일 전후', '중개보수 상한', kr(fee)],
+        ['잔금일부터 60일 안', '취득세 등 (지방교육세 포함)', kr(tax)],
+        ['합계', '', kr(down + cashAtClose + fee + tax)],
+      ]}/>
+      <p>대출이 {kr(loan)}보다 적게 나오면 그 차이만큼 잔금일 현금이 더 필요합니다. 그래서 아래 순서의 대부분은 '대출이 계획대로 나오게 하는 일'입니다.</p>
+      <h2>계약 전: 한도부터 확인</h2>
+      <ul>
+        <li>은행 두세 곳에 소득과 기존 대출을 알려 주고 예상 한도를 물어보세요. <a href="/dsr/">DSR 계산기</a>로 먼저 계산해 가면 상담이 빨라집니다.</li>
+        <li>그 집이 규제지역인지, 집값이 15억원·25억원 구간 경계에 걸리는지 확인하세요. 지역과 가격에 따라 LTV와 대출 상한이 달라집니다(<a href="/regulations/">규제 총정리</a>).</li>
+        <li>은행이 기준으로 삼는 가격(KB시세·감정가)이 계약 가격보다 낮으면 한도도 줄어듭니다.</li>
+      </ul>
+      <h2>계약 직후 ~ 잔금 한 달 전: 대출 신청</h2>
+      <ul>
+        <li>매매계약서를 받는 대로 대출을 신청하세요. 심사와 감정에 시간이 걸리고, 연말처럼 은행이 대출 총량을 조이는 시기에는 접수가 늦어지거나 한도가 줄 수 있습니다.</li>
+        <li>보통 매매계약서, 신분증, 주민등록등본, 가족관계증명서, 소득 증빙(원천징수영수증·소득금액증명 등), 재직 증빙이 필요합니다. 은행마다 다르니 목록을 받아 두세요.</li>
+        <li>금리 유형(변동·혼합·주기형)과 중도상환수수료 조건을 이때 정합니다. <a href="/guide/fixed-vs-variable-rate/">금리 유형 고르는 법</a>을 참고하세요.</li>
+        <li>규제지역 주택이면 대출 후 6개월 안에 전입해야 하는 조건이 붙습니다. 지금 사는 집의 전세 만기와 이사 날짜를 맞춰 보세요.</li>
+      </ul>
+      <h2>신청 후 ~ 잔금 전: 하지 말아야 할 것</h2>
+      <ul>
+        <li><strong>새 대출을 받지 마세요.</strong> 신용대출, 마이너스통장 개설, 할부도 DSR을 줄여 승인된 한도가 깎일 수 있습니다.</li>
+        <li>이직이나 휴직처럼 소득이 바뀌는 일이 있다면 미리 은행에 알리세요. 실행 직전에 소득을 다시 확인하는 경우가 있습니다.</li>
+        <li>카드값·통신비 연체가 생기지 않게 자동이체를 점검하세요.</li>
+      </ul>
+      <h2>잔금 일주일 전: 당일 동선 맞추기</h2>
+      <ul>
+        <li>대출 실행일을 잔금일로 확정하고, 대출금이 매도인 계좌로 바로 들어가는지 확인하세요.</li>
+        <li>매도인에게 기존 대출(근저당)이 있다면 잔금일에 갚고 말소하는지 확인하고, 법무사에게 등기 일정을 맞춰 달라고 하세요.</li>
+        <li>잔금일 현금 {kr(cashAtClose)}을 언제 어느 계좌로 보낼지, 이체 한도는 충분한지 확인하세요.</li>
+        <li>관리비 정산, 장기수선충당금처럼 당일 정산할 항목을 공인중개사에게 미리 받아 두세요.</li>
+      </ul>
+      <h2>잔금 이후</h2>
+      <ul>
+        <li>취득세는 잔금일(취득일)부터 60일 안에 신고·납부합니다. 생애최초 감면을 받는다면 이때 함께 신청하세요(<a href="/guide/first-home-benefits/">생애최초 혜택 정리</a>).</li>
+        <li>등기권리증(등기필정보)을 받고, 이사 후 14일 안에 전입신고를 하세요.</li>
+        <li>첫 상환일과 자동이체 계좌를 확인하세요. 첫 달은 실행일부터 상환일까지의 이자가 나가 금액이 다를 수 있습니다.</li>
+      </ul>
+      <Tip>계약 전에 <a href="/find-home/">내 집 찾기</a>에 집값과 보유 현금을 넣으면 대출 한도, 취득세, 부족한 현금을 한 번에 볼 수 있습니다.</Tip>
+    </>;
+  },
+
+  'dsr-what-counts': () => {
+    const income = 6000, rate = 4.98, stress = REGION_RULES.capital.stress, years = 30;
+    const credit = 3000, creditRate = 5.5, minus = 2000, minusRate = 6.0, car = 1500, carRate = 7.0, carYears = 3;
+    const annual = (p: number, r: number, y: number) => payment(p, r, y) * 12;
+    const limit = (existing: number) => principalFrom(Math.max(0, income * 0.4 - existing) / 12, rate + stress, years);
+    const base = limit(0);
+    const cases: [string, number][] = [
+      ['다른 빚 없음', 0],
+      [`신용대출 ${kr(credit)}`, annual(credit, creditRate, 5)],
+      [`+ 마이너스통장 한도 ${kr(minus)} (잔액 0원)`, annual(credit, creditRate, 5) + annual(minus, minusRate, 5)],
+      [`+ 자동차 할부 ${kr(car)} (남은 ${carYears}년)`, annual(credit, creditRate, 5) + annual(minus, minusRate, 5) + annual(car, carRate, carYears)],
+    ];
+    return <>
+      <p>DSR(총부채원리금상환비율)은 1년 동안 갚는 모든 대출의 원리금이 연소득에서 차지하는 비율입니다. 은행은 이 비율이 40%를 넘지 않게 대출을 내줍니다. 그런데 '모든 대출'이 실제로 어디까지인지, 또 얼마로 계산되는지를 모르면 주담대 한도가 예상보다 크게 줄어듭니다.</p>
+      <h2>DSR에 들어가는 빚</h2>
+      <T caption="DSR 계산에 넣는 방식" head={['대출', 'DSR 계산 방식']} rows={[
+        ['주택담보대출', '실제 만기와 상환 방식대로 1년 원리금 (새 주담대는 스트레스 금리 반영)'],
+        ['신용대출', '실제 만기와 관계없이 5년에 나눠 갚는다고 보고 계산'],
+        ['마이너스통장', '쓴 돈이 아니라 약정 한도 전액을 신용대출처럼 계산'],
+        ['자동차 할부·카드론 등', '남은 기간의 1년 원리금'],
+        ['전세대출 (1주택자, 수도권·규제지역)', '2025년 10월 29일부터 이자 상환분을 포함'],
+      ]}/>
+      <h2>보통 빠지는 빚</h2>
+      <ul>
+        <li>분양 아파트의 중도금 대출과 이주비 대출 (입주 때 잔금대출로 바뀌면 그때 계산)</li>
+        <li>무주택자의 전세대출</li>
+        <li>예·적금 담보대출, 보험계약대출</li>
+        <li>소액 신용대출 등 감독규정에서 정한 일부 대출</li>
+      </ul>
+      <p>세부 기준은 금융회사와 상품에 따라 다를 수 있으니, 기존 대출이 많다면 은행에 'DSR 산정 대상 대출 목록'을 확인해 달라고 하세요. DSR 규제는 총대출이 1억원을 넘을 때 적용되고, 은행 40%·2금융권 50% 기준입니다.</p>
+      <h2>작은 빚이 주담대 한도를 얼마나 깎을까</h2>
+      <p>연소득 {kr(income)}, 수도권 주담대 연 {rate}%(스트레스 금리 {stress}%p 더해 계산), {years}년 원리금균등으로 가정했습니다. 신용대출은 연 {creditRate}%, 마이너스통장은 연 {minusRate}%로 5년, 자동차 할부는 연 {carRate}%로 계산했습니다.</p>
+      <T caption={`연소득 ${kr(income)}의 주담대 DSR 한도`} head={['기존 빚', 'DSR에 잡히는 1년 원리금', '주담대 한도', '줄어든 금액']} rows={cases.map(([label, ex]) => [label, kr(ex), approxKr(limit(ex)), ex ? approxKr(base - limit(ex)) : '-'])}/>
+      <p>신용대출 {kr(credit)}만으로도 주담대 한도가 {approxKr(base - limit(cases[1][1]))} 줄어듭니다. 5년에 나눠 갚는다고 보기 때문에 1년 원리금이 커지고, 주담대는 30년짜리라 같은 원리금이 훨씬 큰 원금에 해당하기 때문입니다. 쓰지도 않는 마이너스통장 한도도 같은 방식으로 한도를 깎습니다.</p>
+      <h2>주담대 신청 전에 정리할 순서</h2>
+      <ul>
+        <li>쓰지 않는 마이너스통장은 한도를 줄이거나 해지하기</li>
+        <li>금리가 높고 잔액이 작은 할부·카드론부터 갚기 (중도상환수수료 확인)</li>
+        <li>신용대출은 상환 후 주담대 한도가 얼마나 늘어나는지 계산해 보고 결정하기</li>
+        <li>주담대 실행 전까지는 새 대출이나 한도 개설을 하지 않기</li>
+      </ul>
+      <Tip>기존 대출을 넣은 내 한도는 <a href="/dsr/">DSR 계산기</a>에서 바로 계산할 수 있습니다. 스트레스 금리가 무엇인지는 <a href="/guide/stress-dsr/">스트레스 DSR 가이드</a>를 참고하세요.</Tip>
+    </>;
+  },
+
+  'first-home-benefits': () => {
+    const rate = 4.98, years = 30, income = 7000, stress = REGION_RULES.regulated.stress;
+    const reg = REGION_RULES.regulated, loc = REGION_RULES.local;
+    const prices = [60000, 90000, 120000];
+    const loanAt = (p: number, ltv: number) => Math.min(p * ltv / 100, regionLoanCap('regulated', p));
+    const dsr = principalFrom(income * 0.4 / 12, rate + stress, years);
+    /** 1주택 취득세 본세율(%) */
+    const baseTax = (p: number) => { const e = p / 10000; return e <= 6 ? 1 : e <= 9 ? e * 2 / 3 - 3 : 3; };
+    return <>
+      <p>본인과 배우자 모두 집을 가져 본 적이 없다면 '생애최초' 구입자로 몇 가지 혜택을 받을 수 있습니다. 대출 한도를 정하는 LTV가 높아지고, 취득세도 일부 감면됩니다. 다만 조건을 놓치면 감면받은 세금을 다시 내야 할 수 있어, 혜택과 의무를 같이 정리했습니다.</p>
+      <h2>1. LTV가 올라갑니다</h2>
+      <p>규제지역(서울 전역·경기 12곳) 무주택자의 LTV는 {reg.ltv}%이지만, 생애최초라면 {reg.ltvFirstTime}%까지 받을 수 있습니다. 지방은 {loc.ltv}%에서 {loc.ltvFirstTime}%로 올라갑니다. 다만 수도권과 규제지역은 집값 구간별 대출 상한(15억원 이하 6억원)이 함께 적용되므로, LTV만 올라간다고 그만큼 다 빌릴 수 있는 것은 아닙니다.</p>
+      <T caption="서울 아파트, 무주택자 vs 생애최초 LTV 기준 대출 가능액" head={['집값', `일반 무주택 (LTV ${reg.ltv}%)`, `생애최초 (LTV ${reg.ltvFirstTime}%)`, '차이']} rows={prices.map(p => [kr(p), kr(loanAt(p, reg.ltv)), kr(loanAt(p, reg.ltvFirstTime)), kr(loanAt(p, reg.ltvFirstTime) - loanAt(p, reg.ltv))])}/>
+      <p>9억원부터는 LTV {reg.ltvFirstTime}%로 계산한 금액이 6억원 상한에 걸려, 집값이 오를수록 차이가 오히려 줄어듭니다. 그리고 소득도 따라와야 합니다. 연소득 {kr(income)}이고 다른 빚이 없다면, 연 {rate}%·{years}년에 스트레스 금리 {stress}%p를 더한 DSR 한도는 {approxKr(dsr)}입니다. 이 경우 9억원 집에서 생애최초 LTV로 6억원이 열려도 실제로는 DSR 한도까지만 빌릴 수 있습니다.</p>
+      <h2>2. 취득세를 최대 200만원 감면받습니다</h2>
+      <p>취득가액 12억원 이하 주택을 생애최초로 사면 취득세를 최대 200만원까지 감면받습니다. 취득세가 200만원 이하라면 전액 면제입니다. 전용 60㎡ 이하이면서 3억원 이하(수도권 6억원 이하)인 소형 주택 등은 한도가 300만원입니다. 소득 요건은 없고, 2028년 12월 31일 취득분까지 적용됩니다.</p>
+      <T caption="1주택 취득세 본세와 생애최초 감면 (85㎡ 이하 일반 주택 한도 200만원 기준, 지방교육세 등 제외)" head={['집값', '취득세 본세', '감면 (한도 200만원)', '감면 후']} rows={[30000, 60000, 90000, 120000].map(p => { const t = p * baseTax(p) / 100, cut = Math.min(200, t); return [kr(p), kr(t), kr(cut), t - cut > 0 ? kr(t - cut) : '0원']; })}/>
+      <p>감면은 취득세 신고(잔금일부터 60일 안) 때 함께 신청합니다. 부부 공동명의여도 한도는 집 한 채 기준입니다.</p>
+      <h2>3. 지켜야 할 조건</h2>
+      <ul>
+        <li><strong>대출:</strong> 생애최초 LTV를 적용받은 규제지역 주담대는 대출 후 6개월 안에 전입해야 합니다. 이사 일정을 계약 전에 맞춰 두세요.</li>
+        <li><strong>취득세:</strong> 2026년 이후 취득분은 3년 안에 팔거나 증여(배우자 지분 이전 제외)하거나, 세를 주거나 주거 외 용도로 쓰면 감면액을 다시 냅니다.</li>
+        <li>'본인과 배우자 모두 주택을 가진 적이 없을 것'이 기준입니다. 결혼 전 배우자가 집을 가졌던 적이 있다면 해당되지 않을 수 있습니다.</li>
+      </ul>
+      <h2>신청 전에 확인할 것</h2>
+      <ul>
+        <li>본인·배우자의 과거 주택 소유 이력 (상속 지분, 분양권·입주권 포함 여부)</li>
+        <li>사려는 집이 규제지역인지, 집값이 대출 상한 구간 어디에 있는지</li>
+        <li>DSR 한도가 LTV 한도보다 작은지</li>
+        <li>3년 안에 이사하거나 세를 줄 가능성이 있는지</li>
+      </ul>
+      <Tip>LTV와 대출 상한은 <a href="/ltv/">LTV 계산기</a>와 <a href="/regulations/">규제 총정리</a>에서, 소득 기준 한도는 <a href="/dsr/">DSR 계산기</a>에서 확인할 수 있습니다. 행정안전부가 생애최초 감면 대상 확대안을 낸 상태라, 국회를 통과하면 한도와 대상이 달라질 수 있습니다.</Tip>
+    </>;
+  },
+
   'jeonse-to-monthly-rent-conversion': () => {
     const baseRate = 3.25, startRate = 2.5, conv = Math.min(10, baseRate + 2), convStart = Math.min(10, startRate + 2), loanRate = 4.63;
     const amounts = [5000, 10000, 20000];
