@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-labelledby="t"><title id="t">2026년 청약에서 2029년 잔금까지 이어지는 시간선 끝의 집과 분양가 6.8억원, 스트레스 금리 0.75%p에서 1.5%p로의 변화</title>
+<rect width="420" height="300" rx="24" fill="#eef5fc"/>
+<text x="40" y="120" font-size="48" font-weight="900" fill="#0b2545" font-family="system-ui, -apple-system, sans-serif">6.8억</text>
+<line x1="60" y1="200" x2="300" y2="200" stroke="#bcd6ee" stroke-width="10" stroke-linecap="round"/>
+<line x1="60" y1="200" x2="300" y2="200" stroke="#4f93cf" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 22"/>
+<circle cx="60" cy="200" r="14" fill="#216baa"/>
+<text x="44" y="240" text-anchor="start" font-size="18" font-weight="800" fill="#0d4177" font-family="system-ui, -apple-system, sans-serif">12월 청약</text>
+<path d="M300 186 L322 200 L300 214 Z" fill="#4f93cf"/>
+<path d="M332 170 L368 140 L404 170 Z" fill="#0d4177" transform="translate(-14 0)"/>
+<rect x="326" y="168" width="56" height="48" rx="4" fill="#216baa"/>
+<rect x="346" y="188" width="16" height="28" rx="2" fill="#eef5fc"/>
+<text x="354" y="240" text-anchor="middle" font-size="18" font-weight="800" fill="#0d4177" font-family="system-ui, -apple-system, sans-serif">2029 잔금</text>
+<rect x="236" y="40" width="160" height="56" rx="16" fill="#f2c14e"/>
+<text x="316" y="78" text-anchor="middle" font-size="24" font-weight="900" fill="#0b2545" font-family="system-ui, -apple-system, sans-serif">0.75→1.5%p</text>
+</svg>
