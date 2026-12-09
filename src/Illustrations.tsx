@@ -457,3 +457,32 @@ export function ShieldIllustration({ uid = '' }: U = {}) {
     <path d="M348 148 l10 10 l18 -20" stroke="#f2c14e" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
   </Frame>;
 }
+
+/** 금리인하요구권: 서류와 아래로 내려가는 % 화살표 */
+export function RateCutIllustration({ uid = '' }: U = {}) {
+  return <Frame id={`illust-ratecut${uid}`} title="소득 증빙 서류를 내고 대출 금리가 아래로 내려가는 금리인하요구권 일러스트">
+    <rect x="58" y="62" width="130" height="168" rx="10" fill="#fff" stroke="#c9d9ea" strokeWidth="2"/>
+    <rect x="58" y="62" width="130" height="34" rx="10" fill="#216baa"/><rect x="58" y="84" width="130" height="12" fill="#216baa"/>
+    <text x="123" y="86" textAnchor="middle" fontSize="14" fontWeight="800" fill="#fff" fontFamily={FONT}>인하 요구</text>
+    {[0, 1, 2, 3].map(i => <rect key={i} x="76" y={114 + i * 22} width={94 - (i % 2) * 24} height="9" rx="4.5" fill="#d4e5f4"/>)}
+    <circle cx="160" cy="206" r="14" fill="#f2c14e"/><path d="M153 206 l5 5 l9 -10" stroke="#0b2545" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="300" cy="104" r="44" fill="#0d4177"/>
+    <text x="300" y="118" textAnchor="middle" fontSize="40" fontWeight="900" fill="#fff" fontFamily={FONT}>%</text>
+    <path d="M300 160 V222" stroke="#216baa" strokeWidth="8" strokeLinecap="round"/>
+    <path d="M280 204 L300 226 L320 204" stroke="#216baa" strokeWidth="8" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+  </Frame>;
+}
+
+/** 계약금 해제: 계약서와 계약금 vs 배액 동전 */
+export function DepositIllustration({ uid = '' }: U = {}) {
+  return <Frame id={`illust-deposit${uid}`} title="매매 계약서 양옆에 매수인의 계약금 1배와 매도인의 배액 2배 동전 더미를 놓은 일러스트">
+    <rect x="150" y="50" width="120" height="160" rx="8" fill="#fff" stroke="#c9d9ea" strokeWidth="2"/>
+    <text x="210" y="82" textAnchor="middle" fontSize="15" fontWeight="800" fill="#0b2545" fontFamily={FONT}>매매계약서</text>
+    {[0, 1, 2].map(i => <rect key={i} x="168" y={100 + i * 20} width="84" height="8" rx="4" fill="#d4e5f4"/>)}
+    <path d="M176 186 q10 -14 20 0 t20 0" stroke="#216baa" strokeWidth="3" fill="none"/>
+    {[0, 1].map(i => coin(90, 236 - i * 12, i, i === 1, 26))}
+    <text x="90" y="198" textAnchor="middle" fontSize="20" fontWeight="900" fill="#216baa" fontFamily={FONT}>×1</text>
+    {[0, 1, 2, 3].map(i => coin(330, 236 - i * 12, i, i === 3, 26))}
+    <text x="330" y="174" textAnchor="middle" fontSize="20" fontWeight="900" fill="#e05a4f" fontFamily={FONT}>×2</text>
+  </Frame>;
+}

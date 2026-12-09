@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-labelledby="t"><title id="t">2021년 고정금리 3.5% 구간이 끝나고 변동금리로 바뀌며 금리선이 뛰어오르는 그래프</title>
+<rect width="420" height="300" rx="24" fill="#eef5fc"/><rect x="30" y="250" width="360" height="10" rx="5" fill="#d4e5f4"/>
+<rect x="40" y="40" width="340" height="196" rx="14" fill="#fff" stroke="#c9d9ea" stroke-width="2"/>
+<rect x="56" y="56" width="170" height="166" rx="8" fill="#eef5fc"/>
+<text x="141" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#65768b" font-family="system-ui, -apple-system, sans-serif">고정 5년</text>
+<path d="M60 180 H226" stroke="#216baa" stroke-width="6" stroke-linecap="round"/>
+<path d="M226 180 C250 180 262 108 296 100 H364" stroke="#e05a4f" stroke-width="6" fill="none" stroke-linecap="round"/>
+<text x="141" y="166" text-anchor="middle" font-size="24" font-weight="900" fill="#216baa" font-family="system-ui, -apple-system, sans-serif">3.5%</text>
+<rect x="282" y="56" width="86" height="34" rx="17" fill="#e05a4f"/><text x="325" y="79" text-anchor="middle" font-size="17" font-weight="900" fill="#fff" font-family="system-ui, -apple-system, sans-serif">+2%p</text>
+<line x1="226" y1="60" x2="226" y2="222" stroke="#0b2545" stroke-width="2" stroke-dasharray="5 5"/>
+</svg>
