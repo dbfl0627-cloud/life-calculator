@@ -486,3 +486,34 @@ export function DepositIllustration({ uid = '' }: U = {}) {
     <text x="330" y="174" textAnchor="middle" fontSize="20" fontWeight="900" fill="#e05a4f" fontFamily={FONT}>×2</text>
   </Frame>;
 }
+
+/** 월세 세액공제: 월세 봉투에서 일부가 돌아오는 화살표 */
+export function RentCreditIllustration({ uid = '' }: U = {}) {
+  return <Frame id={`illust-rentcredit${uid}`} title="매달 내는 월세 봉투에서 세액공제로 일부가 돌아오는 화살표 일러스트">
+    {[0, 1, 2].map(i => <g key={i}>
+      <rect x={50 + i * 34} y={96 + i * 22} width="120" height="80" rx="10" fill={['#bcd6ee', '#4f93cf', '#216baa'][i]}/>
+      <path d={`M${50 + i * 34} ${96 + i * 22} l60 40 l60 -40`} stroke="#eef5fc" strokeWidth="3" fill="none"/>
+    </g>)}
+    <text x="178" y="240" textAnchor="middle" fontSize="15" fontWeight="800" fill="#0d4177" fontFamily={FONT}>월세</text>
+    <path d="M250 180 C300 180 320 120 300 86" stroke="#f2c14e" strokeWidth="7" fill="none" strokeLinecap="round"/>
+    <path d="M286 92 L302 76 L316 96" stroke="#f2c14e" strokeWidth="7" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="340" cy="70" r="34" fill="#0b2545"/>
+    <text x="340" y="78" textAnchor="middle" fontSize="22" fontWeight="900" fill="#f2c14e" fontFamily={FONT}>17%</text>
+  </Frame>;
+}
+
+/** 전세 만기: 달력 6칸 카운트다운과 열쇠 */
+export function ExpiryIllustration({ uid = '' }: U = {}) {
+  return <Frame id={`illust-expiry${uid}`} title="전세 만기까지 6개월을 세는 달력 칸과 열쇠로 표현한 체크리스트 일러스트">
+    <rect x="48" y="58" width="220" height="176" rx="14" fill="#fff" stroke="#c9d9ea" strokeWidth="2"/>
+    <rect x="48" y="58" width="220" height="38" rx="14" fill="#0d4177"/><rect x="48" y="80" width="220" height="16" fill="#0d4177"/>
+    <text x="158" y="84" textAnchor="middle" fontSize="15" fontWeight="800" fill="#fff" fontFamily={FONT}>만기까지</text>
+    {[6, 5, 4, 3, 2, 1].map((m, i) => <g key={m}>
+      <rect x={66 + (i % 3) * 66} y={110 + Math.floor(i / 3) * 58} width="54" height="46" rx="8" fill={m <= 2 ? '#e05a4f' : m <= 4 ? '#4f93cf' : '#d4e5f4'}/>
+      <text x={93 + (i % 3) * 66} y={140 + Math.floor(i / 3) * 58} textAnchor="middle" fontSize="18" fontWeight="900" fill={m <= 4 ? '#fff' : '#0d4177'} fontFamily={FONT}>{m}</text>
+    </g>)}
+    <circle cx="322" cy="128" r="26" fill="none" stroke="#f2c14e" strokeWidth="10"/>
+    <rect x="316" y="152" width="12" height="70" rx="6" fill="#f2c14e"/>
+    <rect x="328" y="196" width="18" height="9" rx="3" fill="#f2c14e"/><rect x="328" y="210" width="12" height="9" rx="3" fill="#f2c14e"/>
+  </Frame>;
+}

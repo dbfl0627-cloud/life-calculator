@@ -1,8 +1,10 @@
 /** 가이드(정보 글) 목록. 새 글은 여기에 추가하고 content.tsx에 본문을 넣으면 메뉴·sitemap·구조화 데이터에 자동 반영됩니다. */
-export type GuideImage = 'steps' | 'salary' | 'stress' | 'ratio' | 'repay' | 'term' | 'rate' | 'grace' | 'cost' | 'tag' | 'switch' | 'capgain' | 'convert' | 'firsthome' | 'dsrstack' | 'checklist' | 'shield' | 'ratecut' | 'deposit';
+export type GuideImage = 'steps' | 'salary' | 'stress' | 'ratio' | 'repay' | 'term' | 'rate' | 'grace' | 'cost' | 'tag' | 'switch' | 'capgain' | 'convert' | 'firsthome' | 'dsrstack' | 'checklist' | 'shield' | 'ratecut' | 'deposit' | 'rentcredit' | 'expiry';
 export type GuideMeta = { slug: string; title: string; description: string; date: string; updated?: string; tag: string; tools: string[]; image: GuideImage };
 
 export const GUIDE_META: GuideMeta[] = [
+  { slug: 'jeonse-expiry-checklist', image: 'expiry', tag: '전월세', title: '전세 만기 6개월 전부터 할 일: 갱신·이사·보증금 돌려받기 체크리스트', description: '전세 계약 만료를 앞두고 계약갱신청구권 행사 기간, 묵시적 갱신, 이사할 때 보증금을 안전하게 돌려받는 순서와 임차권등기명령까지 시점별로 정리하고, 보증금이 오를 때 필요한 돈을 계산했습니다.', date: '2026-12-20', tools: ['/', '/find-home/'] },
+  { slug: 'rent-tax-credit', image: 'rentcredit', tag: '세금', title: '월세 세액공제 받는 법: 대상·요건과 2027년 한도 1,400만원 계산', description: '총급여 8천만원 이하 무주택 근로자가 낸 월세의 15~17%를 세금에서 돌려받는 월세 세액공제의 대상, 주택 요건, 신청 방법과 2027년 한도 확대에 따른 월세별 공제액을 계산했습니다.', date: '2026-12-18', tools: ['/'] },
   { slug: 'contract-deposit-cancel', image: 'deposit', tag: '내 집 마련', title: '아파트 계약금·가계약금 해제 규칙: 언제까지, 얼마를 잃을까', description: '매매 계약 후 마음이 바뀌었을 때 매수인은 계약금을 포기하고, 매도인은 두 배를 돌려주고 계약을 해제할 수 있습니다. 중도금 이후 달라지는 점, 가계약금 분쟁, 계약서 특약까지 예시 금액과 함께 정리했습니다.', date: '2026-12-09', tools: ['/find-home/', '/'] },
   { slug: 'rate-cut-request-right', image: 'ratecut', tag: '금리', title: '금리인하요구권 쓰는 법: 신청 조건과 0.3%p가 만드는 차이', description: '취업·승진·소득 증가처럼 신용 상태가 좋아지면 은행에 대출 금리 인하를 요구할 수 있습니다. 신청 조건과 방법, 수용률, 금리가 0.3%p 내려갈 때 줄어드는 이자를 계산했습니다.', date: '2026-12-08', tools: ['/', '/dsr/'] },
   { slug: 'jeonse-guarantee-126-rule', image: 'shield', tag: '전월세', title: '전세보증보험 가입 가능한 보증금 계산법: 공시가격 126% 룰', description: 'HUG 전세보증금 반환보증에 가입하려면 보증금과 선순위 대출 합계가 공시가격의 126% 이하여야 합니다. 공시가격과 근저당 금액별로 가입 가능한 최대 보증금을 계산하고, 계약 전 확인할 순서를 정리했습니다.', date: '2026-12-07', tools: ['/find-home/', '/'] },
