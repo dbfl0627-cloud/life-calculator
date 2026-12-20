@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-labelledby="t"><title id="t">예금 3.6% 동전 더미에서 동전이 화살표를 따라 대출 5.0% 막대로 옮겨 가 대출을 줄이는 모습과 중도상환수수료 0원 표시</title>
+<rect width="420" height="300" rx="24" fill="#eef5fc"/>
+<rect x="30" y="252" width="360" height="10" rx="5" fill="#bcd6ee"/>
+<rect x="114" y="26" width="192" height="44" rx="22" fill="#f2c14e"/>
+<text x="210" y="57" text-anchor="middle" font-size="24" font-weight="900" fill="#0b2545" font-family="system-ui, -apple-system, sans-serif">수수료 0원</text>
+<ellipse cx="100" cy="238" rx="50" ry="13" fill="#216baa"/>
+<rect x="50" y="200" width="100" height="38" fill="#216baa"/>
+<ellipse cx="100" cy="200" rx="50" ry="13" fill="#4f93cf"/>
+<ellipse cx="100" cy="186" rx="50" ry="13" fill="#216baa"/>
+<rect x="50" y="160" width="100" height="26" fill="#216baa"/>
+<ellipse cx="100" cy="160" rx="50" ry="13" fill="#4f93cf"/>
+<text x="100" y="134" text-anchor="middle" font-size="26" font-weight="900" fill="#216baa" font-family="system-ui, -apple-system, sans-serif">예금 3.6%</text>
+<rect x="262" y="96" width="104" height="156" rx="12" fill="#0d4177"/>
+<rect x="262" y="96" width="104" height="44" rx="12" fill="#d4e5f4" stroke="#0d4177" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="314" y="200" text-anchor="middle" font-size="22" font-weight="900" fill="#eef5fc" font-family="system-ui, -apple-system, sans-serif">대출</text>
+<text x="314" y="228" text-anchor="middle" font-size="22" font-weight="900" fill="#f2c14e" font-family="system-ui, -apple-system, sans-serif">5.0%</text>
+<path d="M160 168 C190 120 212 112 244 118" fill="none" stroke="#e05a4f" stroke-width="7" stroke-linecap="round"/>
+<path d="M234 104 L252 119 L232 130" fill="none" stroke="#e05a4f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
