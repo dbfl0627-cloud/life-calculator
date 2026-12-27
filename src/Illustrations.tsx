@@ -517,3 +517,20 @@ export function ExpiryIllustration({ uid = '' }: U = {}) {
     <rect x="328" y="196" width="18" height="9" rx="3" fill="#f2c14e"/><rect x="328" y="210" width="12" height="9" rx="3" fill="#f2c14e"/>
   </Frame>;
 }
+
+/** 2027년 달라지는 제도: 달력 한 장과 체크 표시 목록 */
+export function Year2027Illustration({ uid = '' }: U = {}) {
+  return <Frame id={`illust-year2027${uid}`} title="2027년 달력 한 장 옆에 바뀌는 제도 목록을 체크 표시로 정리한 일러스트">
+    <rect x="52" y="64" width="150" height="170" rx="14" fill="#0d4177"/>
+    <rect x="52" y="104" width="150" height="130" rx="0" fill="#fff"/>
+    <rect x="52" y="214" width="150" height="20" rx="10" fill="#fff"/>
+    <text x="127" y="92" textAnchor="middle" fontSize="18" fontWeight="900" fill="#fff" fontFamily={FONT}>2027</text>
+    <text x="127" y="190" textAnchor="middle" fontSize="56" fontWeight="900" fill="#e05a4f" fontFamily={FONT}>1</text>
+    <text x="127" y="214" textAnchor="middle" fontSize="13" fontWeight="800" fill="#65768b" fontFamily={FONT}>JAN</text>
+    {['대출', '전세', '세금', '청약'].map((t, i) => <g key={t}>
+      <rect x="232" y={70 + i * 42} width="136" height="32" rx="10" fill={i % 2 ? '#d4e5f4' : '#bcd6ee'}/>
+      <path d={`M246 ${86 + i * 42} l6 6 l11 -12`} stroke="#216baa" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+      <text x="320" y={92 + i * 42} textAnchor="middle" fontSize="15" fontWeight="800" fill="#0b2545" fontFamily={FONT}>{t}</text>
+    </g>)}
+  </Frame>;
+}
