@@ -1,8 +1,9 @@
 /** 가이드(정보 글) 목록. 새 글은 여기에 추가하고 content.tsx에 본문을 넣으면 메뉴·sitemap·구조화 데이터에 자동 반영됩니다. */
-export type GuideImage = 'steps' | 'salary' | 'stress' | 'ratio' | 'repay' | 'term' | 'rate' | 'grace' | 'cost' | 'tag' | 'switch' | 'capgain' | 'convert' | 'firsthome' | 'dsrstack' | 'checklist' | 'shield' | 'ratecut' | 'deposit' | 'rentcredit' | 'expiry' | 'year2027';
+export type GuideImage = 'steps' | 'salary' | 'stress' | 'ratio' | 'repay' | 'term' | 'rate' | 'grace' | 'cost' | 'tag' | 'switch' | 'capgain' | 'convert' | 'firsthome' | 'dsrstack' | 'checklist' | 'shield' | 'ratecut' | 'deposit' | 'rentcredit' | 'expiry' | 'year2027' | 'registry';
 export type GuideMeta = { slug: string; title: string; description: string; date: string; updated?: string; tag: string; tools: string[]; image: GuideImage };
 
 export const GUIDE_META: GuideMeta[] = [
+  { slug: 'registry-check-before-jeonse', image: 'registry', tag: '전월세', title: '전세 계약 전 등기부등본 보는 법: 갑구·을구에서 확인할 것과 안전 비율 계산', description: '등기부등본(등기사항전부증명서)의 표제부·갑구·을구에서 무엇을 봐야 하는지, 가압류·신탁·근저당 같은 위험 신호와 채권최고액으로 실제 빚을 추정하는 법, 시세 대비 선순위 채권과 보증금 합계 비율을 계산하는 방법을 정리했습니다.', date: '2026-12-29', tools: ['/find-home/', '/'] },
   { slug: '2027-housing-changes', image: 'year2027', tag: '정책', title: '2027년 달라지는 주택대출·전세·세금 제도: 시행일과 내 돈 계산', description: '2027년부터 바뀌는 DSR 소득 산정, 1주택자 전세대출 보증비율, 지방 스트레스 DSR 연장, 월세 세액공제·종부세 공제·다주택자 양도세 중과 완화, 청약 부양가족 기준을 시행일 순서로 정리하고 금액 변화를 계산했습니다.', date: '2026-12-27', tools: ['/dsr/', '/', '/find-home/'] },
   { slug: 'jeonse-expiry-checklist', image: 'expiry', tag: '전월세', title: '전세 만기 6개월 전부터 할 일: 갱신·이사·보증금 돌려받기 체크리스트', description: '전세 계약 만료를 앞두고 계약갱신청구권 행사 기간, 묵시적 갱신, 이사할 때 보증금을 안전하게 돌려받는 순서와 임차권등기명령까지 시점별로 정리하고, 보증금이 오를 때 필요한 돈을 계산했습니다.', date: '2026-12-20', tools: ['/', '/find-home/'] },
   { slug: 'rent-tax-credit', image: 'rentcredit', tag: '세금', title: '월세 세액공제 받는 법: 대상·요건과 2027년 한도 1,400만원 계산', description: '총급여 8천만원 이하 무주택 근로자가 낸 월세의 15~17%를 세금에서 돌려받는 월세 세액공제의 대상, 주택 요건, 신청 방법과 2027년 한도 확대에 따른 월세별 공제액을 계산했습니다.', date: '2026-12-18', tools: ['/'] },

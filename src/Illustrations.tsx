@@ -534,3 +534,23 @@ export function Year2027Illustration({ uid = '' }: U = {}) {
     </g>)}
   </Frame>;
 }
+
+/** 등기부등본: 갑구·을구 탭이 있는 서류와 돋보기 */
+export function RegistryIllustration({ uid = '' }: U = {}) {
+  return <Frame id={`illust-registry${uid}`} title="갑구와 을구 칸이 나뉜 등기부등본 서류를 돋보기로 살펴보는 일러스트">
+    <rect x="56" y="40" width="190" height="206" rx="14" fill="#fff" stroke="#c9d9ea" strokeWidth="2"/>
+    <rect x="56" y="40" width="190" height="36" rx="14" fill="#0d4177"/><rect x="56" y="60" width="190" height="16" fill="#0d4177"/>
+    <text x="151" y="65" textAnchor="middle" fontSize="15" fontWeight="800" fill="#fff" fontFamily={FONT}>등기부등본</text>
+    {[['갑구', 92, '#d4e5f4'], ['을구', 168, '#bcd6ee']].map(([t, y, c]) => <g key={t as string}>
+      <rect x="72" y={y as number} width="158" height="62" rx="10" fill={c as string}/>
+      <text x="100" y={(y as number) + 26} textAnchor="middle" fontSize="14" fontWeight="800" fill="#0b2545" fontFamily={FONT}>{t}</text>
+      <rect x="128" y={(y as number) + 16} width="88" height="9" rx="4.5" fill="#fff"/>
+      <rect x="88" y={(y as number) + 38} width="128" height="9" rx="4.5" fill="#fff"/>
+    </g>)}
+    <circle cx="292" cy="170" r="46" fill="#eef5fc" stroke="#216baa" strokeWidth="12"/>
+    <rect x="320" y="206" width="16" height="58" rx="8" transform="rotate(-40 328 235)" fill="#0b2545"/>
+    <text x="292" y="178" textAnchor="middle" fontSize="22" fontWeight="900" fill="#e05a4f" fontFamily={FONT}>!</text>
+    <rect x="300" y="52" width="80" height="34" rx="17" fill="#f2c14e"/>
+    <text x="340" y="75" textAnchor="middle" fontSize="15" fontWeight="900" fill="#0b2545" fontFamily={FONT}>70%</text>
+  </Frame>;
+}
